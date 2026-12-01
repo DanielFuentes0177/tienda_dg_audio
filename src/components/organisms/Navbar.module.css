@@ -1,12 +1,18 @@
 .navbar {
+  --nav-text: rgba(255, 255, 255, 0.95);
+  --nav-text-soft: rgba(255, 255, 255, 0.74);
+  --nav-line: rgba(255, 255, 255, 0.1);
+  --nav-hover: rgba(255, 255, 255, 0.07);
+  --nav-panel: var(--bg-dark);
+  --nav-accent: var(--color-accent);
   position: fixed;
   top: 8px;
   left: 50%;
   transform: translateX(-50%);
-  width: calc(100% - 48px);
-  max-width: 1280px;
+  width: calc(100% - 32px);
+  max-width: 1360px;
   height: 70px;
-  border-radius: 99px;
+  border-radius: var(--radius-lg);
   background: rgba(5, 5, 5, 0.55);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
@@ -17,10 +23,17 @@
 }
 
 .navLight {
+  --nav-text: var(--text-main);
+  --nav-text-soft: var(--text-muted);
+  --nav-line: var(--border-soft);
+  --nav-hover: rgba(5, 5, 5, 0.05);
+  --nav-panel: var(--bg-primary);
+  --nav-accent: var(--color-accent-hover);
   background: rgba(255, 255, 255, 0.82);
   border-color: rgba(0, 0, 0, 0.08);
   box-shadow: 0 8px 32px rgba(0,0,0,0.10);
 }
+
 .scrolled {
   top: 8px;
   height: 62px;
@@ -31,8 +44,9 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 1rem;
   height: 100%;
-  padding: 0 1.5rem;
+  padding: 0 1rem 0 1.5rem;
 }
 
 .logo {
@@ -50,69 +64,166 @@
   height: 50px;
 }
 
-.navMenu {
+.navMenu,
+.navList,
+.navItem {
   display: flex;
-  align-items: center;
-  gap: 2rem;
+  align-self: stretch;
 }
 
 .navList {
-  display: flex;
-  gap: 2rem;
+  gap: 0.25rem;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
 .navItem {
-  display: flex;
+  align-items: center;
 }
 
 .navLink {
-  color: rgba(255, 255, 255, 0.9);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.55rem 0.85rem;
+  border: none;
+  border-radius: var(--radius-md);
+  background: none;
+  cursor: pointer;
+  font-family: inherit;
+  line-height: 1.5;
+  color: var(--nav-text);
   font-weight: 600;
   font-size: 0.9rem;
-  position: relative;
-  letter-spacing: 0.5px;
-  transition: color 0.3s ease;
+  letter-spacing: 0.3px;
+  transition: color 0.3s ease, background 0.3s ease;
   text-decoration: none;
 }
 
-.navLight .navLink {
-  color: var(--text-main);
+.navLink:hover,
+.megaOpen > .navLink {
+  background: var(--nav-hover);
 }
 
 .navLink:hover,
 .active {
-  color: var(--color-accent);
+  color: var(--nav-accent);
 }
 
 .navLink::after {
   content: '';
   position: absolute;
-  bottom: -4px;
-  left: 0;
-  width: 0%;
+  bottom: 0;
+  left: 0.85rem;
+  right: 0.85rem;
   height: 2px;
   background-color: var(--color-accent);
-  transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: scaleX(0);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .navLink:hover::after,
-.active::after {
-  width: 100%;
+.active::after,
+.megaOpen > .navLink::after {
+  transform: scaleX(1);
+}
+
+.chevron {
+  transition: transform var(--transition-fast);
+}
+
+.megaOpen .chevron {
+  transform: rotate(180deg);
+}
+
+/* El panel se posiciona respecto a la barra completa, no al elemento que lo abre */
+.megaPanel {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  right: 0;
+  max-height: calc(100vh - 100px);
+  max-height: calc(100dvh - 100px);
+  background: var(--nav-panel);
+  border: 1px solid var(--nav-line);
+  border-top: 2px solid var(--color-accent);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity var(--transition-fast), transform var(--transition-fast), visibility var(--transition-fast);
+}
+
+/* Puente invisible para que el menú no se cierre al cruzar el hueco con el ratón */
+.megaPanel::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  height: 14px;
+}
+
+.megaOpen .megaPanel {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.cartButton,
+.navCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 42px;
+  padding: 0 1.1rem;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.88rem;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.cartButton {
+  background: transparent;
+  border: 1px solid var(--nav-line);
+  color: var(--nav-text);
+}
+
+.cartButton:hover {
+  border-color: var(--color-accent);
+}
+
+.cartCount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 99px;
+  background: var(--color-accent);
+  color: var(--text-main);
+  font-size: 0.72rem;
+  font-weight: 700;
 }
 
 .navCta {
-  display: inline-block;
-  cursor: pointer;
   background-color: var(--color-accent);
-  color: #050505;
-  padding: 0.5rem 1.25rem;
-  border-radius: 99px;
-  font-weight: 600;
-  font-size: 0.9rem;
-  transition: all 0.3s ease;
+  color: var(--text-main);
   border: none;
 }
 
@@ -129,59 +240,144 @@
   gap: 5px;
   background: none;
   border: none;
-  padding: 0;
+  padding: 0.5rem 0.25rem;
 }
 
 .bar {
   width: 25px;
   height: 2px;
-  background-color: rgba(255, 255, 255, 0.9);
+  background-color: var(--nav-text);
   transition: 0.2s ease;
 }
 
-.navLight .bar {
-  background-color: var(--text-main);
+@media (min-width: 1181px) and (max-width: 1320px) {
+  .navList {
+    gap: 0;
+  }
+
+  .navLink {
+    padding-left: 0.55rem;
+    padding-right: 0.55rem;
+    font-size: 0.85rem;
+  }
+
+  .navLink::after {
+    left: 0.55rem;
+    right: 0.55rem;
+  }
+
+  .cartButton,
+  .navCta {
+    padding: 0 0.8rem;
+  }
 }
 
-@media (max-width: 768px) {
+/* Mantener igual que DESKTOP_QUERY en Navbar.tsx */
+@media (max-width: 1180px) {
   .hamburger {
     display: flex;
   }
 
-  /* Mismo menú móvil que el sitio HTML: panel oscuro a pantalla completa bajo la barra */
+  .actions {
+    margin-left: auto;
+  }
+
+  /* Menú móvil: panel desplegable bajo la barra, con el mega menú como acordeón */
   .navMenu {
-    position: fixed;
-    top: 90px;
-    left: -100%;
-    width: 100%;
-    height: calc(100vh - 90px);
-    margin: 0;
-    background: #0d0d0f;
-    flex-direction: column;
-    justify-content: center;
-    padding: 2rem;
-    border-radius: 0;
-    box-shadow: none;
-    transition: 0.4s ease;
-    align-items: center;
-    visibility: hidden; /* cerrado: evita una franja visible a la izquierda (el header es el bloque contenedor del fixed) */
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    display: block;
+    max-height: calc(100vh - 100px);
+    max-height: calc(100dvh - 100px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.75rem 1rem;
+    background: var(--nav-panel);
+    border: 1px solid var(--nav-line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity var(--transition-fast), transform var(--transition-fast), visibility var(--transition-fast);
   }
 
   .navMenu.open {
-    left: 0;
+    opacity: 1;
     visibility: visible;
-  }
-
-  .navMenu .navLink {
-    color: var(--color-text-white);
-    font-size: 1.25rem;
+    transform: translateY(0);
   }
 
   .navList {
     flex-direction: column;
-    gap: 2.5rem;
+  }
+
+  .navItem {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .navLink {
+    justify-content: space-between;
     width: 100%;
-    text-align: center;
-    align-items: center;
+    padding: 0.8rem 0.85rem;
+    font-size: 1.05rem;
+  }
+
+  .navLink::after {
+    display: none;
+  }
+
+  .megaPanel {
+    position: static;
+    display: none;
+    max-height: none;
+    padding: 0 0.85rem;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    transform: none;
+    transition: none;
+  }
+
+  .megaPanel::before {
+    display: none;
+  }
+
+  .megaOpen .megaPanel {
+    display: block;
+  }
+}
+
+/* Con poco ancho, el carrito queda solo con su ícono */
+@media (max-width: 600px) {
+  .navContainer {
+    padding: 0 0.85rem;
+  }
+
+  .actions {
+    gap: 0.45rem;
+  }
+
+  .cartLabel {
+    display: none;
+  }
+
+  .cartButton,
+  .navCta {
+    height: 38px;
+    padding: 0 0.7rem;
+    gap: 0.35rem;
+  }
+}
+
+@media (min-width: 1181px) {
+  /* En escritorio el panel hace scroll si la ventana es baja */
+  .megaPanel > div {
+    max-height: calc(100vh - 104px);
+    overflow-y: auto;
   }
 }

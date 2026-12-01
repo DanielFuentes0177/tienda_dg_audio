@@ -49,12 +49,67 @@ export const FOOTER_NAV_LINKS: NavLinkItem[] = [
   { label: "Blog DG", href: "/blog" },
 ];
 
-export const FOOTER_SOLUTION_LINKS: NavLinkItem[] = [
-  { label: "Residencial Premium", href: "/residencial-premium" },
-  { label: "Negocios y Experiencias", href: "/negocios-y-experiencias" },
-  { label: "Corporativo e Institucional", href: "/corporativo-e-institucional" },
-  { label: "Eventos y Producción", href: "/eventos-y-produccion" },
+export interface ServiceGroup {
+  title: string;
+  href: string;
+  links: NavLinkItem[];
+}
+
+/** Directorio de servicios por especialidad: lo usan el mega menú y el footer. */
+export const SERVICE_GROUPS: ServiceGroup[] = [
+  {
+    title: "Residencial Premium",
+    href: "/residencial-premium",
+    links: [
+      { label: "Cine en casa", href: "/residencial-premium/cine-en-casa" },
+      { label: "Audio distribuido", href: "/residencial-premium/audio-distribuido" },
+      { label: "Audio Hi-Fi", href: "/residencial-premium/audio-hi-fi" },
+      { label: "Family room", href: "/residencial-premium/family-room" },
+      { label: "Home office", href: "/residencial-premium/home-office" },
+      { label: "Terrazas y jardines", href: "/residencial-premium/terrazas-y-jardin" },
+    ],
+  },
+  {
+    title: "Negocios y Experiencias",
+    href: "/negocios-y-experiencias",
+    links: [
+      { label: "Restaurantes", href: "/negocios-y-experiencias/restaurantes" },
+      { label: "Bares y antros", href: "/negocios-y-experiencias/bares-antros" },
+      { label: "Cafeterías", href: "/negocios-y-experiencias/cafeterias" },
+      { label: "Gimnasios", href: "/negocios-y-experiencias/gimnasios" },
+      { label: "Barberías", href: "/negocios-y-experiencias/barberias" },
+      { label: "Retail y tiendas", href: "/negocios-y-experiencias/retail" },
+    ],
+  },
+  {
+    title: "Corporativo e Institucional",
+    href: "/corporativo-e-institucional",
+    links: [
+      { label: "Salas de juntas", href: "/corporativo-e-institucional/salas-de-juntas" },
+      { label: "Oficinas corporativas", href: "/corporativo-e-institucional/oficinas-corporativas" },
+      { label: "Auditorios corporativos", href: "/corporativo-e-institucional/auditorios-corporativos" },
+      { label: "Hoteles", href: "/corporativo-e-institucional/hoteles" },
+      { label: "Educación", href: "/corporativo-e-institucional/educacion" },
+      { label: "Gobierno", href: "/corporativo-e-institucional/gobierno" },
+    ],
+  },
+  {
+    title: "Eventos y Producción",
+    href: "/eventos-y-produccion",
+    links: [
+      { label: "Sonidos y DJ", href: "/eventos-y-produccion/sonidos-dj" },
+      { label: "Músicos y vocalistas", href: "/eventos-y-produccion/musicos-vocalistas" },
+      { label: "Podcast", href: "/eventos-y-produccion/podcast" },
+      { label: "Streamers", href: "/eventos-y-produccion/streamers" },
+      { label: "Cine independiente", href: "/eventos-y-produccion/cine-independiente" },
+      { label: "Centros de culto", href: "/eventos-y-produccion/centros-de-culto" },
+    ],
+  },
 ];
+
+export const SERVICE_DIRECTORY_LINK: NavLinkItem = { label: "Ver directorio completo", href: "/aplicaciones" };
+
+export const SERVICE_DIRECTORY_SUMMARY = `${SERVICE_GROUPS.reduce((n, g) => n + g.links.length, 0)} aplicaciones en ${SERVICE_GROUPS.length} especialidades`;
 
 export const FOOTER_LEGAL_LINKS: NavLinkItem[] = [
   { label: "Aviso de Privacidad", href: "/aviso-de-privacidad" },
