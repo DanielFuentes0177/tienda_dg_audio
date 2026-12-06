@@ -1,4 +1,3 @@
-import React from "react";
 import { Button } from "@/components/atoms/Button";
 import { AlertCircle, ArrowUpCircle, CheckCircle, XCircle } from "lucide-react";
 
