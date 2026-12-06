@@ -2,90 +2,70 @@ import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import prisma from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth-guard";
+import { SeoImportError, validateSeoCommitRows } from "@/lib/seo-import";
 
+export const maxDuration = 60;
+
+class SeoVersionConflict extends Error {
+  constructor() {
+    super("La ficha cambió desde la vista previa, o su UUID ya no existe. No se aplicó ningún cambio. Vuelve a importar el CSV para revisar el estado actual.");
+  }
+}
+
+/**
+ * Actualización SEO única y atómica: NUNCA upsert, create, ni datos fuera de
+ * nombre/descripcion. Si algún UUID cambió después de la previsualización,
+ * se revierte la transacción completa.
+ */
 export async function POST(req: Request) {
   const guard = await requireAdmin();
   if (!guard.ok) return guard.response;
 
   try {
-    const body = await req.json();
-    
-    let products: any[] = [];
-    let imageAction: "keep" | "replace" = "replace";
-
-    if (Array.isArray(body)) {
-      products = body;
-    } else if (body && Array.isArray(body.products)) {
-      products = body.products;
-      imageAction = body.imageAction || "replace";
-    } else {
-      return NextResponse.json({ error: "El formato de datos no es válido. Se esperaba un array o un objeto con un array de productos." }, { status: 400 });
+    const body: unknown = await req.json();
+    if (!body || typeof body !== "object" || Array.isArray(body) ||
+        Object.keys(body).some((key) => key !== "products") ||
+        !Object.prototype.hasOwnProperty.call(body, "products")) {
+      throw new SeoImportError("Formato no permitido. Usa la vista previa SEO del panel para actualizar productos existentes.");
     }
 
-    let successCount = 0;
+    const rows = validateSeoCommitRows((body as { products: unknown }).products);
 
-    // Process each product
-    for (const product of products) {
-      const dataToSave = {
-        name: product.name,
-        description: product.description,
-        stock: product.stock ?? 0,
-        category: product.category,
-        brand: product.brand,
-        family: product.family,
-        subcategory: product.subcategory,
-        model: product.model,
-        isActive: product.isActive,
-      };
-
-      if (product.id) {
-        // Find existing product first to implement imageAction conditional
-        const existing = await prisma.product.findUnique({
-          where: { id: product.id }
-        });
-
-        let finalImageUrl = product.imageUrl;
-        let finalImages = product.images;
-
-        if (existing) {
-          const hasDbImage = !!(existing.imageUrl || (Array.isArray(existing.images) && (existing.images as string[]).length > 0));
-          if (hasDbImage && imageAction === "keep") {
-            finalImageUrl = existing.imageUrl;
-            finalImages = existing.images;
-          }
-        }
-
-        await prisma.product.upsert({
-          where: { id: product.id },
-          update: {
-            ...dataToSave,
-            imageUrl: finalImageUrl,
-            images: finalImages
+    await prisma.$transaction(async (tx) => {
+      for (const row of rows) {
+        const result = await tx.product.updateMany({
+          where: {
+            id: row.id,
+            name: row.expectedName,
+            description: row.expectedDescription,
           },
-          create: {
-            id: product.id,
-            ...dataToSave,
-            imageUrl: finalImageUrl,
-            images: finalImages
-          }
-        });
-      } else {
-        await prisma.product.create({
           data: {
-            ...dataToSave,
-            imageUrl: product.imageUrl,
-            images: product.images
-          }
+            name: row.name,
+            description: row.description,
+          },
         });
+        if (result.count !== 1) throw new SeoVersionConflict();
       }
-      successCount++;
-    }
+    }, { maxWait: 10000, timeout: 55000 });
 
     revalidatePath("/tienda");
+    for (const row of rows) revalidatePath(`/tienda/producto/${row.id}`);
 
-    return NextResponse.json({ success: true, count: successCount }, { status: 201 });
-  } catch (error: any) {
-    console.error("Error en la subida masiva de productos:", error);
-    return NextResponse.json({ error: error.message || "Error al procesar la subida masiva." }, { status: 500 });
+    return NextResponse.json({
+      success: true,
+      count: rows.length,
+      updatedFields: ["name", "description"],
+    });
+  } catch (error: unknown) {
+    if (error instanceof SeoImportError) {
+      return NextResponse.json({ error: error.message }, { status: 400 });
+    }
+    if (error instanceof SeoVersionConflict) {
+      return NextResponse.json({ error: error.message }, { status: 409 });
+    }
+    console.error("Error al actualizar SEO:", error);
+    return NextResponse.json({
+      error: "La actualización SEO no pudo completarse; comprueba el catálogo antes de reintentar.",
+    }, { status: 500 });
   }
 }
