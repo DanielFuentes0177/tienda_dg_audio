@@ -49,99 +49,94 @@ export default function AdminProductsPage() {
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-
+    setIsPreviewModalOpen(false);
+    setProductsToImport({ newProducts: [], modifiedProducts: [] });
     setIsUploading(true);
-    const loadingToast = toast.loading("Procesando archivo CSV...");
+    const loadingToast = toast.loading("Validando CSV SEO...");
 
-    Papa.parse(file, {
+    Papa.parse<Record<string, string>>(file, {
       header: true,
-      skipEmptyLines: true,
+      skipEmptyLines: "greedy",
+      transformHeader: (header) => header.replace(/^\\uFEFF/, "").trim(),
       complete: async (results) => {
         try {
-          const mappedProducts = results.data.map((row: any) => {
-            const imgCol = row.Imagen || row.Imagen_URL || row.Imagen_1 || row.Image || null;
-            
-            return {
-              ...(row.ID_Producto ? { id: row.ID_Producto } : {}),
-              name: row.Nombre_Producto || row.Producto_Comercial || "Sin Nombre",
-              description: row.Descripcion_Comercial || row.Descripcion_Corta || "",
-              stock: 0,
-              category: row.Categoria || null,
-              brand: row.Marca || null,
-              family: row.Familia_Catalogo || null,
-              subcategory: row.Subcategoria || null,
-              model: row.Modelo || null,
-              ...(imgCol ? { imageUrl: imgCol, images: [imgCol] } : {}),
-              isActive: row.Publicar !== 'No',
-            };
+          if (results.errors.length > 0) throw new Error("El CSV contiene filas inválidas.");
+          const fields = results.meta.fields ?? [];
+          const idHeaders = ["ID_Producto", "ID"].filter((field) => fields.includes(field));
+          if (idHeaders.length !== 1 || !fields.includes("Nombre_Producto") || !fields.includes("Descripcion_Comercial")) {
+            throw new Error("Se requieren ID_Producto (o ID), Nombre_Producto y Descripcion_Comercial. No se aceptan otras plantillas.");
+          }
+          if (results.data.length < 1 || results.data.length > 100) {
+            throw new Error("Carga un CSV de entre 1 y 100 productos existentes por operación.");
+          }
+
+          const idHeader = idHeaders[0];
+          const seoRows = results.data.map((row, index) => {
+            const id = String(row[idHeader] ?? "").trim();
+            const name = String(row.Nombre_Producto ?? "").trim();
+            const description = String(row.Descripcion_Comercial ?? "").trim();
+            if (!id || !name || !description) {
+              throw new Error(`Fila ${index + 2}: UUID, nombre y descripción son obligatorios. No se importó nada.`);
+            }
+            return { id, name, description };
           });
 
-          toast.loading("Generando previsualización de importación...", { id: loadingToast });
-
-          const response = await fetch('/api/products/import-preview', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(mappedProducts)
+          toast.loading("Comprobando UUID y cambios de SEO...", { id: loadingToast });
+          const response = await fetch("/api/products/import-preview", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(seoRows),
           });
-
-          const resData = await response.json();
-          if (!response.ok) throw new Error(resData.error);
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.error || "No fue posible revisar el CSV.");
 
           setPreviewSummary({
-            newCount: resData.newProducts.length,
-            modifiedCount: resData.modifiedProducts.length,
-            unmodifiedCount: resData.unmodifiedCount,
-            imageConflictsCount: resData.imageConflictsCount
+            newCount: result.newProducts.length,
+            modifiedCount: result.modifiedProducts.length,
+            unmodifiedCount: result.unmodifiedCount,
+            imageConflictsCount: 0,
           });
-
           setProductsToImport({
-            newProducts: resData.newProducts,
-            modifiedProducts: resData.modifiedProducts
+            newProducts: [],
+            modifiedProducts: result.modifiedProducts,
           });
 
           toast.dismiss(loadingToast);
           setIsPreviewModalOpen(true);
-          setIsUploading(false);
-        } catch (err: any) {
-          toast.error(`Error: ${err.message}`, { id: loadingToast });
+        } catch (err: unknown) {
+          toast.error(`Error: ${err instanceof Error ? err.message : "CSV inválido"}`, { id: loadingToast });
+        } finally {
           setIsUploading(false);
           if (fileInputRef.current) fileInputRef.current.value = "";
         }
       },
-      error: (error: any) => {
-        toast.error(`Error al leer el archivo: ${error.message}`, { id: loadingToast });
+      error: (error) => {
+        toast.error(`No fue posible leer el archivo: ${error.message}`, { id: loadingToast });
         setIsUploading(false);
         if (fileInputRef.current) fileInputRef.current.value = "";
-      }
+      },
     });
   };
 
-  const handleConfirmImport = async (imageAction: "keep" | "replace") => {
+  const handleConfirmImport = async () => {
+    if (productsToImport.modifiedProducts.length === 0) return;
     setIsUploading(true);
-    const loadingToast = toast.loading("Guardando productos en la base de datos...");
+    const loadingToast = toast.loading("Actualizando únicamente título y descripción...");
     try {
-      const allToImport = [
-        ...productsToImport.newProducts,
-        ...productsToImport.modifiedProducts
-      ];
-
-      const response = await fetch('/api/products/bulk', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          products: allToImport,
-          imageAction
-        })
+      const response = await fetch("/api/products/bulk", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ products: productsToImport.modifiedProducts }),
       });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Error al actualizar el SEO.");
 
-      const resData = await response.json();
-      if (!response.ok) throw new Error(resData.error);
-
-      toast.success(`Se importaron ${resData.count} productos exitosamente`, { id: loadingToast });
+      toast.success(`SEO actualizado en ${result.count} fichas. Otros campos intactos.`, { id: loadingToast });
       setIsPreviewModalOpen(false);
       window.location.reload();
-    } catch (err: any) {
-      toast.error(`Error: ${err.message}`, { id: loadingToast });
+    } catch (err: unknown) {
+      toast.error(`Error: ${err instanceof Error ? err.message : "No fue posible actualizar."}`, { id: loadingToast });
+    } finally {
       setIsUploading(false);
     }
   };
@@ -278,12 +273,12 @@ export default function AdminProductsPage() {
       <div className={styles.header}>
         <div>
           <h1 className={styles.title}>Productos</h1>
-          <p className={styles.subtitle}>Administra el catálogo de la tienda: visibilidad, imágenes e importación.</p>
+          <p className={styles.subtitle}>Administra el catálogo de la tienda. La importación CSV solo actualiza nombre y descripción.</p>
         </div>
         <div className={styles.actions}>
           <input type="file" accept=".csv" style={{ display: "none" }} ref={fileInputRef} onChange={handleFileUpload} />
           <button className={`${styles.btn} ${styles.btnGhost}`} onClick={() => fileInputRef.current?.click()} disabled={isUploading}>
-            <Upload size={18} /> {isUploading ? "Subiendo..." : "Importar CSV"}
+            <Upload size={18} /> {isUploading ? "Validando..." : "Actualizar SEO (CSV)"}
           </button>
           <a className={`${styles.btn} ${styles.btnGhost}`} href="/api/products/export" download>
             <Download size={18} /> Descargar Excel
