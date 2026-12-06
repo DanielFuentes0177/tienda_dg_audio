@@ -57,7 +57,7 @@ export default function AdminProductsPage() {
     Papa.parse<Record<string, string>>(file, {
       header: true,
       skipEmptyLines: "greedy",
-      transformHeader: (header) => header.replace(/^\\uFEFF/, "").trim(),
+      transformHeader: (header) => header.replace(String.fromCharCode(0xFEFF), "").trim(),
       complete: async (results) => {
         try {
           if (results.errors.length > 0) throw new Error("El CSV contiene filas inválidas.");
