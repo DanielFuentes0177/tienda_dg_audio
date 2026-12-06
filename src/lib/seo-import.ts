@@ -55,8 +55,8 @@ function validateBaseRows(input: unknown, commit: boolean): Array<Record<string,
     }
     seen.add(id);
 
-    if (!name || name.toLowerCase() === "sin nombre" || name.length > 190) {
-      throw new SeoImportError(`Fila ${line}: título vacío, genérico o mayor a 190 caracteres.`);
+    if (!name || name.toLowerCase() === "sin nombre" || name.length > 191) {
+      throw new SeoImportError(`Fila ${line}: título vacío, genérico o mayor a 191 caracteres.`);
     }
     if (!description || Buffer.byteLength(description, "utf8") > 50000) {
       throw new SeoImportError(`Fila ${line}: descripción vacía o demasiado extensa.`);
