@@ -1,0 +1,134 @@
+/* .card delante: gana al reset de .svc, que anula margin y padding. */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 460px;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(212, 164, 55, 0.25);
+  border-radius: 20px;
+  background: #101014;
+  color: #fff;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+  transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.card .photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(8, 8, 10, 0) 0%, rgba(8, 8, 10, 0.15) 28%, rgba(8, 8, 10, 0.82) 58%, rgba(8, 8, 10, 0.97) 100%);
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  border-color: var(--color-primary);
+  box-shadow: 0 28px 55px rgba(0, 0, 0, 0.32);
+}
+
+.card:hover .photo {
+  transform: scale(1.08);
+}
+
+.card .badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: #111;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.card .body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 9rem 1.5rem 1.5rem;
+}
+
+.card .icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 1rem;
+  border-radius: 14px;
+  background: var(--color-primary);
+  color: #111;
+  font-size: 1.15rem;
+}
+
+.card .title {
+  margin-bottom: 0.5rem;
+  color: #fff;
+  font-size: 1.4rem;
+}
+
+.card .text {
+  margin-bottom: 1rem;
+  color: #d1d5db;
+  font-size: 0.95rem;
+}
+
+.card .topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.25rem;
+  list-style: none;
+}
+
+.card .topic {
+  padding: 0.25rem 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  color: #e5e7eb;
+  font-size: 0.76rem;
+}
+
+.card .cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  align-self: stretch;
+  margin-top: auto;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--color-primary);
+  border-radius: 12px;
+  color: var(--color-primary);
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.card .cta:hover {
+  background: var(--color-primary);
+  color: #111;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card .photo {
+    transition: none;
+  }
+}

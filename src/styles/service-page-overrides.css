@@ -18,3 +18,9 @@
 .svc .eyebrow {
   all: unset;
 }
+
+/* content-visibility: auto estimaba 1000px por sección y los enlaces a anclas (/#cursos) caían ~2000px antes. */
+.svc .solutions,
+.svc .applications {
+  content-visibility: visible;
+}

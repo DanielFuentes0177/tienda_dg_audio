@@ -1,5 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
+import { CoursesPageTemplate } from "@/components/templates/CoursesPageTemplate";
+import { cursosContent } from "@/content/pages/cursos";
 import { HomePageTemplate } from "@/components/templates/HomePageTemplate";
 import { LegalPageTemplate } from "@/components/templates/LegalPageTemplate";
 import { ApplicationsPageTemplate, SolutionsPageTemplate } from "@/components/templates/LegacyPagesTemplates";
@@ -20,7 +22,7 @@ export function HomePage() {
   return (
     <>
       {jsonLd(serviceJsonLd(homeContent))}
-      <HomePageTemplate content={homeContent} kickers={HOME_HERO_KICKERS} />
+      <HomePageTemplate content={homeContent} kickers={HOME_HERO_KICKERS} courses={cursosContent.courses} />
     </>
   );
 }
@@ -54,6 +56,17 @@ export function AplicacionesPage() {
     <>
       {jsonLd(serviceJsonLd(aplicacionesContent))}
       <ApplicationsPageTemplate content={aplicacionesContent} />
+    </>
+  );
+}
+
+export const cursosMeta = (): Metadata => serviceMetadata(cursosContent);
+
+export function CoursesPage() {
+  return (
+    <>
+      {jsonLd(serviceJsonLd(cursosContent))}
+      <CoursesPageTemplate content={cursosContent} />
     </>
   );
 }

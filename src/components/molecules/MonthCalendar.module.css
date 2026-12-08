@@ -1,0 +1,87 @@
+/* .calendar delante: gana al reset de .svc, que anula margin y padding. */
+.calendar {
+  color: #fff;
+  text-align: center;
+}
+
+.calendar .month {
+  margin-bottom: 1.25rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.calendar .grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  row-gap: 0.4rem;
+}
+
+.calendar .weekday {
+  padding-bottom: 0.5rem;
+  color: #9aa2b1;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.calendar .day {
+  padding: 0.65rem 0;
+  color: #cbd0d8;
+  font-size: 0.95rem;
+}
+
+.calendar .marked {
+  background: var(--color-primary);
+  color: #111;
+  font-weight: 800;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.calendar .first {
+  border-radius: 12px 0 0 12px;
+}
+
+.calendar .last {
+  border-radius: 0 12px 12px 0;
+}
+
+.calendar .legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  color: var(--color-primary);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.calendar .dot {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+.calendar .summary {
+  margin-top: 0.75rem;
+  font-weight: 700;
+}
+
+.calendar .note {
+  margin: 0.35rem 0 1.5rem;
+  color: #9aa2b1;
+  font-size: 0.85rem;
+}
+
+@keyframes pulse {
+  50% { filter: brightness(1.2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calendar .marked {
+    animation: none;
+  }
+}
