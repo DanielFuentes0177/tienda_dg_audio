@@ -477,6 +477,53 @@ export const homeContent: HomePageContent = {
         "desc": "Impulsa presentaciones, transmisiones, grabaciones y eventos con audio profesional, video, microfonía, monitoreo y streaming.",
         "linkLabel": "Ver solución para producción",
         "href": "/eventos-y-produccion"
+      },
+      {
+        "delay": 50,
+        "img": {
+          "src": "/assets/Imagenes/aplicaciones/retail/aparador-retail-pantallas-video.webp",
+          "alt": "Pantallas LED para comunicación visual en espacios comerciales",
+          "width": 1602,
+          "height": 982
+        },
+        "overlayTitle": "Aplicaciones Incluidas",
+        "tags": [
+          "Interior",
+          "Exterior",
+          "Salas de Juntas",
+          "Escenarios",
+          "Video Walls",
+          "Señalización Digital"
+        ],
+        "icon": "fa-solid fa-tv",
+        "title": "Pantallas LED",
+        "desc": "Pantallas LED, video walls y señalización digital para comunicar, presentar y ambientar tus espacios con imagen nítida y control sencillo.",
+        "linkLabel": "Ver pantallas LED",
+        "href": "/pantallas-led"
+      },
+      {
+        "delay": 150,
+        "img": {
+          "src": "/assets/Imagenes/aplicaciones/bares-y-antros/zona-vip-audio-video-iluminacion.webp",
+          "alt": "Zona VIP con iluminación ambiental",
+          "width": 1602,
+          "height": 982
+        },
+        "overlayTitle": "Muy pronto",
+        "tags": [
+          "Ambiental",
+          "Arquitectónica",
+          "Escenarios",
+          "Bares y Antros",
+          "Control de Escenas",
+          "Exterior"
+        ],
+        "icon": "fa-solid fa-lightbulb",
+        "title": "Iluminación",
+        "desc": "Iluminación ambiental, arquitectónica y de escenario para acompañar tu audio y video. Estamos preparando esta solución.",
+        "linkLabel": "Conocer más",
+        "href": "/iluminacion",
+        "badge": "Pronto"
       }
     ],
     "closing": "Desde una sala de escucha hasta una tertulia en terraza, una reunión directiva o una producción en vivo, cada área está pensada para crear experiencias audiovisuales con carácter, precisión y presencia."

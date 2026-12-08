@@ -13,6 +13,7 @@ import { FaqSection } from "@/components/organisms/service/FaqSection";
 import { RelatedServices, type RelatedServicesProps } from "@/components/organisms/service/RelatedServices";
 import { ServiceContactContainer } from "@/components/containers/ServiceContactContainer";
 import { ServicePageEffects } from "@/components/containers/ServicePageEffects";
+import { ComingSoonBanner } from "@/components/molecules/ComingSoonBanner";
 import { whatsappUrl } from "@/lib/whatsapp";
 import type { ServicePageContent } from "@/types/service.types";
 
@@ -30,6 +31,7 @@ export const ServicePageTemplate = ({ content, related }: { content: ServicePage
       </noscript>
       <div>
         <ServiceHero hero={content.hero} ctaHref={quote} />
+        {content.comingSoon && <ComingSoonBanner text={content.comingSoon} />}
         <ServiceIntro intro={content.intro} />
         <ProblemSection problem={content.problem} />
         {content.extra && <ExtraSection extra={content.extra} />}

@@ -7,6 +7,8 @@ export const SERVICE_PATHS: string[] = [
   "/eventos-y-produccion",
   "/soluciones",
   "/aplicaciones",
+  "/pantallas-led",
+  "/iluminacion",
   "/residencial-premium/audio-distribuido",
   "/residencial-premium/audio-hi-fi",
   "/residencial-premium/cine-en-casa",

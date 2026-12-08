@@ -100,7 +100,7 @@ export const solucionesContent: SolutionsPageContent = {
       }
     },
     {
-      "wrapStyle": "direction: rtl;",
+      "wrapStyle": "margin-bottom: 80px; direction: rtl;",
       "textStyle": "direction: ltr;",
       "textClass": "reveal fade-left",
       "title": "Soluciones Corporativas",
@@ -123,6 +123,58 @@ export const solucionesContent: SolutionsPageContent = {
         "style": "border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);",
         "width": 1400,
         "height": 788
+      }
+    },
+    {
+      "wrapStyle": "margin-bottom: 80px;",
+      "textStyle": "",
+      "textClass": "reveal fade-right",
+      "title": "Pantallas LED",
+      "subtitle": "Comunica en grande, en interior o exterior.",
+      "subtitleStyle": "text-align: left; margin-left: 0;",
+      "bulletsStyle": "margin-top: 20px; list-style: disc; padding-left: 20px; color: var(--color-text-muted);",
+      "bullets": [
+        "Pantallas LED para interior y exterior.",
+        "Video walls y pantallas para escenario.",
+        "Pantallas de gran formato para salas de juntas.",
+        "Control de contenido y audio integrado."
+      ],
+      "ctaLabel": "Ver pantallas LED",
+      "ctaHref": "/pantallas-led",
+      "ctaStyle": "margin-top: 25px;",
+      "imageClass": "reveal fade-left",
+      "image": {
+        "src": "/assets/Imagenes/aplicaciones/retail/aparador-retail-pantallas-video.webp",
+        "alt": "Pantallas LED para aparadores y puntos de venta",
+        "width": 1602,
+        "height": 982,
+        "style": "border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);"
+      }
+    },
+    {
+      "wrapStyle": "direction: rtl;",
+      "textStyle": "direction: ltr;",
+      "textClass": "reveal fade-left",
+      "title": "Iluminación (Pronto)",
+      "subtitle": "Estamos preparando esta solución.",
+      "subtitleStyle": "text-align: left; margin-left: 0;",
+      "bulletsStyle": "margin-top: 20px; list-style: disc; padding-left: 20px; color: var(--color-text-muted);",
+      "bullets": [
+        "Iluminación ambiental y arquitectónica.",
+        "Iluminación para escenarios, bares y antros.",
+        "Control de escenas por zonas.",
+        "Integrada con tu audio y video."
+      ],
+      "ctaLabel": "Conocer más",
+      "ctaHref": "/iluminacion",
+      "ctaStyle": "margin-top: 25px;",
+      "imageClass": "reveal fade-right",
+      "image": {
+        "src": "/assets/Imagenes/aplicaciones/bares-y-antros/zona-vip-audio-video-iluminacion.webp",
+        "alt": "Zona VIP con iluminación ambiental",
+        "width": 1602,
+        "height": 982,
+        "style": "border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);"
       }
     }
   ],

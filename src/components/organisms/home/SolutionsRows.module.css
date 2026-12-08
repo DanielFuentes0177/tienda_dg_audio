@@ -1,0 +1,88 @@
+/* Tarjetas en filas de 3; las que sobran quedan centradas en la última fila. */
+.rows {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.rows > * {
+  flex: 0 0 calc((100% - 4rem) / 3);
+}
+
+@media (max-width: 1024px) {
+  .rows > * {
+    flex-basis: calc((100% - 2rem) / 2);
+  }
+}
+
+@media (max-width: 768px) {
+  .rows > * {
+    flex-basis: 100%;
+  }
+}
+
+/* .rows .badge: gana al reset de .svc, que anulaba el padding */
+.rows .badge {
+  position: absolute;
+  z-index: 3;
+  top: 1rem;
+  left: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  overflow: hidden;
+  padding: 0.7rem 1.5rem;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ffe08a, var(--color-primary));
+  color: #111;
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  pointer-events: none;
+  animation: badgePulse 1.8s ease-in-out infinite;
+}
+
+/* punto que parpadea */
+.rows .badge::before {
+  content: "";
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: #111;
+  animation: badgeBlink 0.9s ease-in-out infinite alternate;
+}
+
+/* destello que cruza la etiqueta */
+.rows .badge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.85) 50%, transparent 70%);
+  transform: translateX(-100%);
+  animation: badgeShine 2.4s ease-in-out infinite;
+}
+
+@keyframes badgePulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 208, 90, 0.8), 0 4px 18px rgba(0, 0, 0, 0.5); }
+  50% { transform: scale(1.07); box-shadow: 0 0 0 10px rgba(255, 208, 90, 0), 0 4px 24px rgba(255, 208, 90, 0.7); }
+}
+
+@keyframes badgeBlink {
+  to { opacity: 0.2; }
+}
+
+@keyframes badgeShine {
+  55%, 100% { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rows .badge,
+  .rows .badge::before,
+  .rows .badge::after {
+    animation: none;
+  }
+}

@@ -29,13 +29,13 @@ export const DifferentiatorSection = ({ data }: { data: ServicePageContent["diff
         <h2><RichText parts={data.brands.title} /></h2>
         <p className="section-subtitle reveal fade-up">{data.brands.subtitle}</p>
       </div>
-      <div className="brands-ticker-wrapper reveal fade-up">
+      {ticker.length > 0 && <div className="brands-ticker-wrapper reveal fade-up">
         <div className="brands-ticker">
           {ticker.map((name, i) => (
             <div key={`${name}-${i}`} className="ticker-item">{name}</div>
           ))}
         </div>
-      </div>
+      </div>}
     </section>
   );
 };

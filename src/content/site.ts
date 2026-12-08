@@ -40,6 +40,20 @@ export const NAV_LINKS: NavLinkItem[] = [
   { label: "Contacto", href: "/contacto" },
 ];
 
+export const SCREENS_LINK: NavLinkItem = { label: "Pantallas LED", href: "/pantallas-led" };
+
+/** Servicios que enlazan a /pantallas-led en su bloque de soluciones relacionadas. */
+export const SCREENS_RELATED_PATHS: string[] = [
+  "/negocios-y-experiencias/retail",
+  "/negocios-y-experiencias/restaurantes",
+  "/negocios-y-experiencias/bares-antros",
+  "/negocios-y-experiencias/gimnasios",
+  "/corporativo-e-institucional/salas-de-juntas",
+  "/corporativo-e-institucional/auditorios-corporativos",
+  "/corporativo-e-institucional/educacion",
+  "/eventos-y-produccion/centros-de-culto",
+];
+
 export const FOOTER_NAV_LINKS: NavLinkItem[] = [
   { label: "Inicio", href: "/" },
   { label: "Soluciones", href: "/soluciones" },
@@ -107,9 +121,19 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
   },
 ];
 
+/** Columnas del mega menú y del footer: las 4 especialidades más las soluciones transversales. */
+export const SERVICE_MENU_GROUPS: ServiceGroup[] = [
+  ...SERVICE_GROUPS,
+  {
+    title: "Pantallas e Iluminación",
+    href: "/soluciones",
+    links: [SCREENS_LINK, { label: "Iluminación (Pronto)", href: "/iluminacion" }],
+  },
+];
+
 export const SERVICE_DIRECTORY_LINK: NavLinkItem = { label: "Ver directorio completo", href: "/aplicaciones" };
 
-export const SERVICE_DIRECTORY_SUMMARY = `${SERVICE_GROUPS.reduce((n, g) => n + g.links.length, 0)} aplicaciones en ${SERVICE_GROUPS.length} especialidades`;
+export const SERVICE_DIRECTORY_SUMMARY = `${SERVICE_GROUPS.reduce((n, g) => n + g.links.length, 0)} aplicaciones en ${SERVICE_GROUPS.length} especialidades, más pantallas e iluminación`;
 
 export const FOOTER_LEGAL_LINKS: NavLinkItem[] = [
   { label: "Aviso de Privacidad", href: "/aviso-de-privacidad" },

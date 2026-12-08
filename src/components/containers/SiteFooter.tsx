@@ -7,7 +7,7 @@ import {
   SITE,
   FOOTER_DESCRIPTION,
   FOOTER_NAV_LINKS,
-  SERVICE_GROUPS,
+  SERVICE_MENU_GROUPS,
   FOOTER_LEGAL_LINKS,
 } from "@/content/site";
 
@@ -20,7 +20,7 @@ export const SiteFooter = () => {
     <Footer
       description={FOOTER_DESCRIPTION}
       navLinks={FOOTER_NAV_LINKS}
-      serviceGroups={SERVICE_GROUPS}
+      serviceGroups={SERVICE_MENU_GROUPS}
       legalLinks={FOOTER_LEGAL_LINKS}
       contact={{
         phone: SITE.phoneDisplay,

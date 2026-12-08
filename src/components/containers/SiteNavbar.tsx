@@ -7,7 +7,7 @@ import { useCart } from "@/context/CartContext";
 import {
   NAV_LINKS,
   SITE,
-  SERVICE_GROUPS,
+  SERVICE_MENU_GROUPS,
   SERVICE_DIRECTORY_LINK,
   SERVICE_DIRECTORY_SUMMARY,
   isServiceRoute,
@@ -25,7 +25,7 @@ export const SiteNavbar = () => {
       links={NAV_LINKS}
       megaMenu={{
         triggerHref: "/#soluciones",
-        groups: SERVICE_GROUPS,
+        groups: SERVICE_MENU_GROUPS,
         summary: SERVICE_DIRECTORY_SUMMARY,
         directory: SERVICE_DIRECTORY_LINK,
       }}

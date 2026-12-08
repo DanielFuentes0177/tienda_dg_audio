@@ -3,6 +3,7 @@ import Image from "next/image";
 import { AppLink } from "@/components/atoms/AppLink";
 import { Icon } from "@/components/atoms/Icon";
 import type { HomePageContent } from "@/types/service.types";
+import rowStyles from "./SolutionsRows.module.css";
 
 const delay = (ms: number | null) => (ms == null ? undefined : { transitionDelay: `${ms}ms` });
 
@@ -13,11 +14,12 @@ export const HomeSolutions = ({ data }: { data: HomePageContent["solutions"] }) 
         <h2 className="section-title">{data.title}</h2>
         <p className="section-subtitle">{data.subtitle}</p>
       </div>
-      <div className="solutions-grid">
+      <div className={rowStyles.rows}>
         {data.cards.map((c) => (
           <div key={c.href} className="solution-card reveal fade-up" style={delay(c.delay)}>
             <div className="solution-img">
               <Image src={c.img.src} alt={c.img.alt} width={c.img.width} height={c.img.height} />
+              {c.badge && <span className={rowStyles.badge}>{c.badge}</span>}
               <div className="solution-apps-overlay">
                 <span className="apps-title">{c.overlayTitle}</span>
                 <div className="apps-tags">

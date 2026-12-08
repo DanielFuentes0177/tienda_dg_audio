@@ -43,6 +43,8 @@ export interface ServicePageContent {
   jsonLd: Record<string, unknown>[];
   /** Mensaje del botón flotante de WhatsApp (vacío = genérico). */
   floatMessage: string;
+  /** Aviso fijo sobre la página cuando la solución aún no está disponible. */
+  comingSoon?: string;
   hero: {
     kicker: string;
     title: InlinePart[];
@@ -263,6 +265,8 @@ export interface HomePageContent {
       desc: string;
       linkLabel: string;
       href: string;
+      /** Cinta sobre la imagen (p. ej. "Pronto"). */
+      badge?: string;
     }[];
     closing: string;
   };
