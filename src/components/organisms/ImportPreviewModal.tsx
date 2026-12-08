@@ -1,11 +1,10 @@
-import React, { useState } from "react";
 import { Button } from "@/components/atoms/Button";
-import { AlertCircle, ArrowUpCircle, CheckCircle, HelpCircle, XCircle } from "lucide-react";
+import { AlertCircle, ArrowUpCircle, CheckCircle, XCircle } from "lucide-react";
 
 interface ImportPreviewModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onConfirm: (imageAction: "keep" | "replace") => void;
+  onConfirm: () => void;
   summary: {
     newCount: number;
     modifiedCount: number;
@@ -16,7 +15,6 @@ interface ImportPreviewModalProps {
 }
 
 export const ImportPreviewModal = ({ isOpen, onClose, onConfirm, summary, isImporting }: ImportPreviewModalProps) => {
-  const [imageAction, setImageAction] = useState<"keep" | "replace">("keep");
 
   if (!isOpen) return null;
 
@@ -55,10 +53,10 @@ export const ImportPreviewModal = ({ isOpen, onClose, onConfirm, summary, isImpo
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
           <div>
             <h3 style={{ margin: 0, fontSize: "1.35rem", color: "var(--text-main)", fontWeight: 700 }}>
-              Previsualización de Importación
+              Previsualización de cambios SEO
             </h3>
             <p style={{ margin: "0.25rem 0 0 0", fontSize: "0.85rem", color: "var(--text-muted)" }}>
-              Analizando el archivo de productos CSV
+              Únicamente título H1 y descripción comercial
             </p>
           </div>
           <button 
@@ -78,7 +76,7 @@ export const ImportPreviewModal = ({ isOpen, onClose, onConfirm, summary, isImpo
             <CheckCircle size={20} style={{ color: "#10b981" }} />
             <div>
               <div style={{ fontSize: "1.15rem", fontWeight: 700, color: "#10b981" }}>{summary.newCount}</div>
-              <div style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>Productos Nuevos</div>
+              <div style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>Altas (no permitidas)</div>
             </div>
           </div>
 
@@ -87,7 +85,7 @@ export const ImportPreviewModal = ({ isOpen, onClose, onConfirm, summary, isImpo
             <ArrowUpCircle size={20} style={{ color: "var(--color-accent)" }} />
             <div>
               <div style={{ fontSize: "1.15rem", fontWeight: 700, color: "var(--color-accent)" }}>{summary.modifiedCount}</div>
-              <div style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>Modificados (Se actualizarán)</div>
+              <div style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>Fichas con cambios SEO</div>
             </div>
           </div>
 
@@ -96,56 +94,13 @@ export const ImportPreviewModal = ({ isOpen, onClose, onConfirm, summary, isImpo
         {/* Unmodified products indicator */}
         <div style={{ fontSize: "0.85rem", color: "var(--text-muted)", display: "flex", gap: "0.5rem", alignItems: "center", padding: "0.5rem 0.75rem", borderRadius: "8px", backgroundColor: "var(--bg-secondary)" }}>
           <AlertCircle size={14} />
-          <span>{summary.unmodifiedCount} productos no tienen cambios y serán omitidos de la importación.</span>
+          <span>{summary.unmodifiedCount} fichas sin cambios no serán modificadas.</span>
         </div>
 
-        {/* Image Conflict Section */}
-        {summary.imageConflictsCount > 0 && (
-          <div 
-            style={{ 
-              border: "1px solid rgba(212, 164, 55, 0.2)", 
-              borderRadius: "12px", 
-              padding: "1.25rem", 
-              backgroundColor: "rgba(212, 164, 55, 0.02)",
-              display: "flex",
-              flexDirection: "column",
-              gap: "0.75rem"
-            }}
-          >
-            <div style={{ display: "flex", gap: "0.5rem", alignItems: "center", color: "var(--color-accent)", fontWeight: 600, fontSize: "0.95rem" }}>
-              <HelpCircle size={18} />
-              <span>Conflicto de Imágenes Detectado</span>
-            </div>
-            
-            <p style={{ margin: 0, fontSize: "0.85rem", color: "var(--text-muted)", lineHeight: 1.4 }}>
-              Se encontraron {summary.imageConflictsCount} productos existentes que ya tienen imágenes cargadas, pero el CSV define una imagen diferente. ¿Qué deseas hacer?
-            </p>
-
-            <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem", marginTop: "0.25rem" }}>
-              <label style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.88rem", cursor: "pointer", userSelect: "none" }}>
-                <input
-                  type="radio"
-                  name="imageAction"
-                  checked={imageAction === "keep"}
-                  onChange={() => setImageAction("keep")}
-                  style={{ accentColor: "var(--color-accent)", cursor: "pointer" }}
-                />
-                <span>Conservar imágenes actuales en la base de datos (Omitir CSV)</span>
-              </label>
-
-              <label style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.88rem", cursor: "pointer", userSelect: "none" }}>
-                <input
-                  type="radio"
-                  name="imageAction"
-                  checked={imageAction === "replace"}
-                  onChange={() => setImageAction("replace")}
-                  style={{ accentColor: "var(--color-accent)", cursor: "pointer" }}
-                />
-                <span>Reemplazar imágenes actuales con las del CSV</span>
-              </label>
-            </div>
-          </div>
-        )}
+        <div style={{ padding: "0.8rem", border: "1px solid var(--border-color)", borderRadius: "10px", fontSize: "0.85rem", color: "var(--text-muted)" }}>
+          Esta operación solo modifica el nombre y la descripción comercial de fichas existentes.
+          Se conservan las imágenes, el inventario, la marca, las categorías, los modelos y el estado de publicación.
+        </div>
 
         {/* Footer actions */}
         <div style={{ display: "flex", justifyContent: "flex-end", gap: "0.75rem", marginTop: "0.5rem" }}>
@@ -160,11 +115,11 @@ export const ImportPreviewModal = ({ isOpen, onClose, onConfirm, summary, isImpo
           </Button>
           <Button 
             type="button" 
-            onClick={() => onConfirm(imageAction)} 
+            onClick={onConfirm} 
             disabled={isImporting || (summary.newCount === 0 && summary.modifiedCount === 0)}
             style={{ padding: "0.65rem 1.25rem" }}
           >
-            {isImporting ? "Procesando..." : "Confirmar e Importar"}
+            {isImporting ? "Actualizando..." : "Aplicar SEO seguro"}
           </Button>
         </div>
 
