@@ -1,0 +1,18 @@
+.table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 3px; }
+.table th { font-size: 0.78rem; font-weight: 500; color: var(--text-muted); white-space: nowrap; }
+.table thead th { text-align: left; padding-bottom: 0.2rem; }
+.table tbody th, .table thead td { width: 38px; text-align: left; }
+.table td { padding: 0; }
+.cell { height: 44px; display: grid; place-items: center; border-radius: 6px; background: var(--bg-secondary); font-size: 0.82rem; font-weight: 600; color: var(--text-main); cursor: default; }
+.cell[data-level="1"] { background: var(--chart-seq-1); }
+.cell[data-level="2"] { background: var(--chart-seq-2); }
+.cell[data-level="3"] { background: var(--chart-seq-3); }
+.cell[data-level="4"] { background: var(--chart-seq-4); color: var(--text-inverse); }
+.cell:hover, .cell:focus-visible { outline: 2px solid var(--text-main); outline-offset: 0; }
+
+@media (max-width: 600px) {
+  .table { border-spacing: 2px; }
+  .cell { height: 34px; }
+  .table th { font-size: 0.68rem; }
+  .table tbody th, .table thead td { width: 28px; }
+}

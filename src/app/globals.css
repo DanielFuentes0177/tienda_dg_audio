@@ -40,6 +40,20 @@
   --color-success: #16a34a;
   --color-success-bg: #f0fdf4;
 
+  /* Gráficas del admin (validadas para daltonismo y contraste sobre su fondo) */
+  --chart-gold: #b8860b;
+  --chart-gold-on-dark: #c08a1e;
+  --chart-muted-on-dark: #5b6270;
+  --chart-grid-on-dark: rgba(255, 255, 255, 0.08);
+  --chart-seq-1: #f6ecd2;
+  --chart-seq-2: #e8cf8f;
+  --chart-seq-3: #cfa340;
+  --chart-seq-4: #8a6410;
+  --chart-track: #ececef;
+  --text-muted-on-dark: #a3a9b5;
+  --color-up-on-dark: #6fd08c;
+  --color-down-on-dark: #ff9c93;
+
   /* Espaciado */
   --space-sm: 0.5rem;
   --space-md: 1rem;

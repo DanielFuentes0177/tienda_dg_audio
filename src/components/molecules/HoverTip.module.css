@@ -1,0 +1,11 @@
+.tip { width: max-content; min-width: 190px; max-width: 270px; padding: 0.8rem 0.95rem; border-radius: var(--radius-md); background: var(--bg-primary); color: var(--text-main); border: 1px solid var(--border-soft); box-shadow: var(--shadow-lg); font-size: 0.8rem; line-height: 1.4; text-align: left; }
+.title { color: var(--text-muted); }
+.title::first-letter { text-transform: uppercase; }
+.value { font-size: 1.15rem; font-weight: 700; line-height: 1.3; }
+.facts, .details { margin: 0.5rem 0 0; padding-top: 0.5rem; border-top: 1px solid var(--border-soft); display: grid; gap: 0.2rem; }
+.detailsTitle { color: var(--text-muted); }
+.row { display: flex; justify-content: space-between; gap: 1rem; }
+.row dt, .row span { color: var(--text-muted); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row dd, .row strong { margin: 0; font-weight: 600; color: var(--text-main); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.details .row span { color: var(--text-main); }
+.note { margin-top: 0.5rem; color: var(--text-muted); }

@@ -1,0 +1,5 @@
+.delta { margin: 0; font-size: 0.9rem; color: var(--text-muted-on-dark); }
+.delta span { font-weight: 600; color: var(--text-inverse); }
+.delta .up { color: var(--color-up-on-dark); }
+.delta .down { color: var(--color-down-on-dark); }
+.delta svg { vertical-align: -3px; }

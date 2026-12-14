@@ -1,0 +1,8 @@
+.panel { min-width: 0; height: 100%; background: var(--bg-primary); border: 1px solid var(--border-soft); border-radius: var(--radius-lg); padding: 1.4rem 1.5rem 1.5rem; }
+.head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 1.1rem; }
+.title { margin: 0; font-size: 1.1rem; font-weight: 600; color: var(--text-main); }
+.subtitle { margin: 0.15rem 0 0; font-size: 0.85rem; color: var(--text-muted); }
+.head a { flex: none; font-size: 0.85rem; font-weight: 600; color: var(--color-accent-hover); text-underline-offset: 3px; }
+.head a:hover { text-decoration: underline; }
+
+@media (max-width: 600px) { .panel { padding: 1.1rem 1rem; } }
