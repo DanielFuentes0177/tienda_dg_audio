@@ -44,3 +44,8 @@ next-env.d.ts
 
 # uploads
 /public/uploads
+
+# datos privados: catálogo con costos de distribuidor y bases locales
+/Catalogo_Maestro*
+*.db
+*.db-journal
