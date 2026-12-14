@@ -4,8 +4,9 @@
 }
 
 .courses .eyebrow {
-  display: inline-block;
-  margin-bottom: 1rem;
+  display: block;
+  width: fit-content;
+  margin: 0 auto 1rem;
   padding: 0.45rem 1.25rem;
   border: 1px solid var(--color-primary);
   border-radius: 999px;

@@ -4,10 +4,10 @@ import type { CoursesPageContent } from "@/types/courses.types";
 export const cursosContent: CoursesPageContent = {
   "path": "/cursos",
   "seo": {
-    "title": "Cursos y Capacitaciones de Audio y Video (Próximamente) | DG Audiosound",
-    "description": "Próximamente: cursos de audio, video, pantallas LED, podcast e iluminación en CDMX, con agenda de citas en línea. Escríbenos y te avisamos.",
-    "ogImage": "/assets/Imagenes/aplicaciones/podcast/audio-video-podcast-estudio.webp",
-    "ogImageAlt": "Cursos y capacitaciones de DG Audiosound"
+    "title": "Cursos de Audio: Principiante a Avanzado (Próximamente) | DG Audiosound",
+    "description": "Próximamente: cursos de audio en CDMX para nivel principiante, intermedio y avanzado. Escríbenos y te avisamos cuando abran.",
+    "ogImage": "/assets/Imagenes/aplicaciones/sonidos-y-dj/audio-sonidos-dj-sistema-profesional.webp",
+    "ogImageAlt": "Cursos de audio de DG Audiosound"
   },
   "breadcrumbs": [
     {
@@ -22,20 +22,20 @@ export const cursosContent: CoursesPageContent = {
   "jsonLd": [],
   "comingSoon": "Próximamente: primer curso tentativo del 11 al 15 de enero de 2027",
   "hero": {
-    "kicker": "Cursos y capacitaciones",
+    "kicker": "Cursos de audio",
     "title": [
       {
-        "text": "Aprende a sacarle provecho a tu "
+        "text": "Aprende audio a tu "
       },
       {
-        "text": "equipo",
+        "text": "nivel",
         "accent": true
       }
     ],
-    "text": "Estamos preparando capacitaciones de audio, video, pantallas e iluminación, con una agenda para reservar tu cita.",
+    "text": "Estamos preparando cursos de audio para principiantes, nivel intermedio y avanzado, con una agenda para reservar tu cita.",
     "image": {
-      "src": "/assets/Imagenes/aplicaciones/podcast/audio-video-podcast-estudio.webp",
-      "alt": "Capacitación de Podcast y streaming",
+      "src": "/assets/Imagenes/aplicaciones/sonidos-y-dj/audio-sonidos-dj-sistema-profesional.webp",
+      "alt": "Curso de audio profesional",
       "width": 1511,
       "height": 1041
     },
@@ -45,128 +45,71 @@ export const cursosContent: CoursesPageContent = {
     "eyebrow": "Próximamente",
     "title": [
       {
-        "text": "Cursos que estamos "
+        "text": "Tres niveles de "
       },
       {
-        "text": "preparando",
+        "text": "audio",
         "gradient": true
       }
     ],
-    "subtitle": "Dinos cuál te interesa y te avisamos cuando abra.",
+    "subtitle": "Dinos cuál es el tuyo y te avisamos cuando abra.",
     "items": [
       {
         "icon": "fa-solid fa-volume-high",
         "image": {
-          "src": "/assets/Imagenes/aplicaciones/sonidos-y-dj/audio-sonidos-dj-sistema-profesional.webp",
-          "alt": "Capacitación de Audio profesional",
+          "src": "/assets/Imagenes/aplicaciones/musicos-y-vocalistas/audio-musicos-vocalistas-estudio.webp",
+          "alt": "Curso de audio nivel principiante",
           "width": 1511,
           "height": 1041
         },
-        "title": "Audio profesional",
-        "text": "Para quien opera el sonido de un negocio, auditorio o recinto.",
+        "title": "Principiante",
+        "text": "Para quien empieza desde cero.",
         "topics": [
-          "Consola y mezcla básica",
-          "Microfonía",
-          "Audio por zonas"
+          "Conexiones y cableado",
+          "Consola básica",
+          "Microfonía básica"
         ],
         "badge": "Próximamente",
         "ctaLabel": "Avísame",
-        "ctaMessage": "Hola DG Audiosound, avísenme cuando esté disponible la capacitación de Audio profesional."
-      },
-      {
-        "icon": "fa-solid fa-video",
-        "image": {
-          "src": "/assets/Imagenes/aplicaciones/salas-de-juntas/sala-juntas-hibrida-dg-audiosound.webp",
-          "alt": "Capacitación de Video y videoconferencia",
-          "width": 1602,
-          "height": 982
-        },
-        "title": "Video y videoconferencia",
-        "text": "Para salas de juntas, aulas y espacios híbridos.",
-        "topics": [
-          "Cámaras",
-          "Videollamadas",
-          "Distribución de señal"
-        ],
-        "badge": "Próximamente",
-        "ctaLabel": "Avísame",
-        "ctaMessage": "Hola DG Audiosound, avísenme cuando esté disponible la capacitación de Video y videoconferencia."
-      },
-      {
-        "icon": "fa-solid fa-tv",
-        "image": {
-          "src": "/assets/Imagenes/aplicaciones/retail/aparador-retail-pantallas-video.webp",
-          "alt": "Capacitación de Pantallas LED",
-          "width": 1602,
-          "height": 982
-        },
-        "title": "Pantallas LED",
-        "text": "Para administrar la pantalla y su contenido en el día a día.",
-        "topics": [
-          "Encendido y control",
-          "Carga de contenido",
-          "Cuidados básicos"
-        ],
-        "badge": "Próximamente",
-        "ctaLabel": "Avísame",
-        "ctaMessage": "Hola DG Audiosound, avísenme cuando esté disponible la capacitación de Pantallas LED."
+        "ctaMessage": "Hola DG Audiosound, avísenme cuando esté disponible el curso de audio nivel principiante."
       },
       {
         "icon": "fa-solid fa-headphones",
         "image": {
-          "src": "/assets/Imagenes/aplicaciones/sonidos-y-dj/audio-sonidos-dj-eventos.webp",
-          "alt": "Capacitación de Eventos y DJ",
-          "width": 1619,
-          "height": 971
+          "src": "/assets/Imagenes/aplicaciones/sonidos-y-dj/audio-sonidos-dj-sistema-profesional.webp",
+          "alt": "Curso de audio nivel intermedio",
+          "width": 1511,
+          "height": 1041
         },
-        "title": "Eventos y DJ",
-        "text": "Para montar y operar sistemas en vivo con seguridad.",
+        "title": "Intermedio",
+        "text": "Para quien ya conecta y quiere mezclar mejor.",
         "topics": [
-          "Conexiones",
-          "Monitoreo",
-          "Montaje de sistema"
+          "Ecualización",
+          "Mezcla en vivo",
+          "Monitoreo"
         ],
         "badge": "Próximamente",
         "ctaLabel": "Avísame",
-        "ctaMessage": "Hola DG Audiosound, avísenme cuando esté disponible la capacitación de Eventos y DJ."
+        "ctaMessage": "Hola DG Audiosound, avísenme cuando esté disponible el curso de audio nivel intermedio."
       },
       {
         "icon": "fa-solid fa-microphone-lines",
         "image": {
-          "src": "/assets/Imagenes/aplicaciones/podcast/audio-video-podcast-estudio.webp",
-          "alt": "Capacitación de Podcast y streaming",
-          "width": 1511,
-          "height": 1041
+          "src": "/assets/Imagenes/aplicaciones/musicos-y-vocalistas/audio-musicos-vocalistas-grabacion.webp",
+          "alt": "Curso de audio nivel avanzado",
+          "width": 1619,
+          "height": 971
         },
-        "title": "Podcast y streaming",
-        "text": "Para grabar y transmitir con buen sonido e imagen.",
+        "title": "Avanzado",
+        "text": "Para quien ya opera sistemas y busca afinarlos.",
         "topics": [
-          "Microfonía",
-          "Grabación",
-          "Transmisión en vivo"
+          "Procesadores y dinámica",
+          "Ajuste de sistema",
+          "Acústica del recinto"
         ],
         "badge": "Próximamente",
         "ctaLabel": "Avísame",
-        "ctaMessage": "Hola DG Audiosound, avísenme cuando esté disponible la capacitación de Podcast y streaming."
-      },
-      {
-        "icon": "fa-solid fa-lightbulb",
-        "image": {
-          "src": "/assets/Imagenes/aplicaciones/bares-y-antros/pista-antro-sonido-iluminacion.webp",
-          "alt": "Capacitación de Iluminación",
-          "width": 1602,
-          "height": 982
-        },
-        "title": "Iluminación",
-        "text": "Para crear ambientes y operar escenas de luz.",
-        "topics": [
-          "Escenas",
-          "Control básico",
-          "Escenarios"
-        ],
-        "badge": "Próximamente",
-        "ctaLabel": "Avísame",
-        "ctaMessage": "Hola DG Audiosound, avísenme cuando esté disponible la capacitación de Iluminación."
+        "ctaMessage": "Hola DG Audiosound, avísenme cuando esté disponible el curso de audio nivel avanzado."
       }
     ]
   },
@@ -176,8 +119,8 @@ export const cursosContent: CoursesPageContent = {
     "text": "Apartamos como fecha tentativa la segunda semana de enero. Muy pronto podrás reservar tu lugar desde aquí.",
     "steps": [
       {
-        "title": "Elige tu curso",
-        "text": "El tema que necesitas tú o tu equipo."
+        "title": "Elige tu nivel",
+        "text": "Principiante, intermedio o avanzado."
       },
       {
         "title": "Escoge día y horario",
@@ -204,6 +147,10 @@ export const cursosContent: CoursesPageContent = {
   "faq": {
     "title": "Preguntas frecuentes",
     "items": [
+      {
+        "question": "¿Qué nivel me conviene?",
+        "answer": "Principiante si empiezas desde cero, intermedio si ya conectas y operas lo básico, y avanzado si ya manejas sistemas de sonido. Si tienes dudas, escríbenos."
+      },
       {
         "question": "¿Ya puedo agendar una cita?",
         "answer": "Todavía no. La agenda en línea está en preparación. La fecha tentativa del curso es del 11 al 15 de enero de 2027; escríbenos por WhatsApp y te avisamos."
