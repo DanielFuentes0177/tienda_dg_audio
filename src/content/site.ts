@@ -41,9 +41,19 @@ export const NAV_LINKS: NavLinkItem[] = [
   { label: "Contacto", href: "/contacto" },
 ];
 
-export const SCREENS_LINK: NavLinkItem = { label: "Pantallas LED", href: "/pantallas-led" };
+export const SCREENS_LINK: NavLinkItem = { label: "Pantallas y visualización", href: "/pantallas-y-visualizacion" };
 
-/** Servicios que enlazan a /pantallas-led en su bloque de soluciones relacionadas. */
+/** Las seis internas de Pantallas y Visualización (menú y footer). */
+export const SCREEN_LINKS: NavLinkItem[] = [
+  { label: "Pantallas LED", href: "/pantallas-led" },
+  { label: "LCD y video walls", href: "/pantallas-lcd-profesionales" },
+  { label: "Pantallas interactivas", href: "/pantallas-interactivas" },
+  { label: "Proyección", href: "/sistemas-de-proyeccion" },
+  { label: "Distribución y control", href: "/distribucion-y-control-av" },
+  { label: "Señalización digital", href: "/senalizacion-digital" },
+];
+
+/** Servicios que enlazan a Pantallas y Visualización en su bloque de soluciones relacionadas. */
 export const SCREENS_RELATED_PATHS: string[] = [
   "/negocios-y-experiencias/retail",
   "/negocios-y-experiencias/restaurantes",
@@ -128,8 +138,8 @@ export const SERVICE_MENU_GROUPS: ServiceGroup[] = [
   ...SERVICE_GROUPS,
   {
     title: "Pantallas e Iluminación",
-    href: "/soluciones",
-    links: [SCREENS_LINK, { label: "Iluminación (Pronto)", href: "/iluminacion" }],
+    href: SCREENS_LINK.href,
+    links: [...SCREEN_LINKS, { label: "Iluminación (Pronto)", href: "/iluminacion" }],
   },
 ];
 

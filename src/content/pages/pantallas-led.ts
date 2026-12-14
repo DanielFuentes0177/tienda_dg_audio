@@ -1,4 +1,5 @@
 import type { ServicePageContent } from "@/types/service.types";
+import { LCD_VS_LED, PITCH_TABLE } from "./visualizacion/tables";
 
 /** Página /pantallas-led (solución transversal, fuera de los 4 grupos; no la genera generate.py). */
 export const pantallasLed: ServicePageContent = {
@@ -13,6 +14,10 @@ export const pantallasLed: ServicePageContent = {
     {
       "name": "Inicio",
       "href": "/"
+    },
+    {
+      "name": "Pantallas y Visualización",
+      "href": "/pantallas-y-visualizacion"
     },
     {
       "name": "Pantallas LED",
@@ -108,7 +113,7 @@ export const pantallasLed: ServicePageContent = {
     },
     "benefits": [
       {
-        "icon": "fa-solid fa-up-right-and-down-left-from-center",
+        "icon": "fa-solid fa-ruler-combined",
         "title": "Tamaño a medida",
         "text": "Se configura por módulos según el muro, el escenario o la fachada."
       },
@@ -138,12 +143,12 @@ export const pantallasLed: ServicePageContent = {
     ],
     "cards": [
       {
-        "icon": "fa-solid fa-eye",
+        "icon": "fa-solid fa-users",
         "title": "Distancia de visión",
         "text": "Elegimos el paso de pixel según desde dónde se mira la pantalla."
       },
       {
-        "icon": "fa-solid fa-cloud-sun",
+        "icon": "fa-solid fa-sun",
         "title": "Entorno",
         "text": "Sol directo, lluvia, polvo y temperatura determinan el tipo de gabinete."
       },
@@ -154,6 +159,34 @@ export const pantallasLed: ServicePageContent = {
       }
     ]
   },
+  "extra": {
+    "eyebrow": "Pantallas gigantes",
+    "title": "Pantallas LED para publicidad y eventos",
+    "subtitle": "Los usos más pedidos de las pantallas LED y lo que cambia en cada uno.",
+    "items": [
+      {
+        "icon": "fa-solid fa-bullhorn",
+        "title": "Pantallas LED publicitarias",
+        "text": "Para fachadas y aparadores, con brillo suficiente para verse de día."
+      },
+      {
+        "icon": "fa-solid fa-music",
+        "title": "Pantallas para eventos",
+        "text": "Fondo de escenario para conciertos, conferencias y salones."
+      },
+      {
+        "icon": "fa-solid fa-church",
+        "title": "Pantallas LED para iglesias",
+        "text": "Letras, video y transmisión en vivo visibles desde toda la sala."
+      },
+      {
+        "icon": "fa-solid fa-store",
+        "title": "Pantallas para locales comerciales",
+        "text": "Muros de video para tiendas, restaurantes, bares y gimnasios."
+      }
+    ]
+  },
+  "tables": [PITCH_TABLE, LCD_VS_LED],
   "includes": {
     "eyebrow": "Tipos de pantalla",
     "title": "Opciones según tu proyecto",
@@ -180,12 +213,12 @@ export const pantallasLed: ServicePageContent = {
         "text": "Para foros, iglesias, antros y salones de eventos, coordinadas con audio e iluminación."
       },
       {
-        "icon": "fa-solid fa-table-cells",
+        "icon": "fa-solid fa-desktop",
         "title": "Video walls",
         "text": "Composiciones de gran formato para mostrar un contenido o varias fuentes a la vez."
       },
       {
-        "icon": "fa-solid fa-microchip",
+        "icon": "fa-solid fa-diagram-project",
         "title": "Control y contenido",
         "text": "Procesador de video, reproductores, distribución de señal y operación sencilla."
       }
@@ -270,7 +303,7 @@ export const pantallasLed: ServicePageContent = {
         "num": "2"
       },
       {
-        "icon": "fa-solid fa-file-lines",
+        "icon": "fa-solid fa-file-contract",
         "title": "Propuesta",
         "text": "Equipos, estructura y alcance por escrito.",
         "num": "3"
@@ -318,37 +351,6 @@ export const pantallasLed: ServicePageContent = {
         "Fuentes de video y contenido",
         "Acceso para mantenimiento"
       ]
-    },
-    "brands": {
-      "eyebrow": "Marcas y tecnología",
-      "title": [
-        {
-          "text": "Marcas profesionales para "
-        },
-        {
-          "text": "video y control",
-          "gradient": true
-        }
-      ],
-      "subtitle": "Combinamos la pantalla con equipos de señal, procesamiento y audio acordes al proyecto.",
-      "names": [
-        "BARCO",
-        "KRAMER",
-        "SHARP",
-        "OPTOMA",
-        "BIAMP",
-        "QSC",
-        "SHURE",
-        "NEXO",
-        "BARCO",
-        "KRAMER",
-        "SHARP",
-        "OPTOMA",
-        "BIAMP",
-        "QSC",
-        "SHURE",
-        "NEXO"
-      ]
     }
   },
   "faq": {
@@ -379,6 +381,14 @@ export const pantallasLed: ServicePageContent = {
       {
         "question": "¿Dan servicio en todo México?",
         "answer": "Atendemos Ciudad de México y Estado de México, y evaluamos proyectos en el resto del país."
+      },
+      {
+        "question": "¿Venden pantallas gigantes para publicidad?",
+        "answer": "Sí. Instalamos pantallas LED para publicidad en interior y exterior; el tamaño, el brillo y el paso de pixel se definen según el lugar."
+      },
+      {
+        "question": "¿Las pantallas LED consumen mucha energía?",
+        "answer": "Depende del tamaño, el brillo y el contenido. En la propuesta revisamos la alimentación eléctrica que se necesita."
       }
     ]
   },

@@ -5,9 +5,9 @@ export const homeContent: HomePageContent = {
   "path": "/",
   "seo": {
     "title": "Audio y Video Profesional en CDMX y México | DG Audiosound",
-    "description": "Integración audiovisual profesional en CDMX y México: audio, video e iluminación para residencias, negocios, empresas y producción. Diseño e instalación.",
+    "description": "Audio, video, pantallas LED e iluminación en CDMX y México para casas, negocios, empresas y eventos. Venta, diseño e instalación. Cotiza por WhatsApp.",
     "ogTitle": "Audio y Video Profesional en CDMX y México | DG Audiosound",
-    "ogDescription": "Integración de audio, video e iluminación para residencias, negocios, empresas y producción en CDMX, Estado de México y México.",
+    "ogDescription": "Audio, video, pantallas LED e iluminación para residencias, negocios, empresas y producción en CDMX, Estado de México y México.",
     "ogImage": "/assets/DG.png",
     "ogImageAlt": "DG Audiosound — integración profesional de audio y video",
     "robots": "index, follow, max-image-preview:large",
@@ -45,7 +45,7 @@ export const homeContent: HomePageContent = {
       "@id": "https://www.dgaudiosound.com/#webpage",
       "url": "https://www.dgaudiosound.com/",
       "name": "Audio y Video Profesional en CDMX y México | DG Audiosound",
-      "description": "Integración audiovisual profesional en CDMX y México: audio, video e iluminación para residencias, negocios, empresas y producción. Diseño e instalación.",
+      "description": "Audio, video, pantallas LED e iluminación en CDMX y México para casas, negocios, empresas y eventos. Venta, diseño e instalación. Cotiza por WhatsApp.",
       "isPartOf": {
         "@id": "https://www.dgaudiosound.com/#website"
       },
@@ -152,7 +152,15 @@ export const homeContent: HomePageContent = {
           "name": "¿Qué tipo de soluciones ofrece DG Audiosound?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Diseñamos e integramos soluciones de audio, video e iluminación para residencias, negocios, espacios corporativos e institucionales, y proyectos de eventos o producción. El alcance puede incluir consultoría, selección de equipo, instalación, configuración, pruebas y soporte según cada proyecto."
+            "text": "Diseñamos e integramos soluciones de audio, video, pantallas e iluminación para residencias, negocios, espacios corporativos e institucionales, y proyectos de eventos o producción. El alcance puede incluir consultoría, selección de equipo, instalación, configuración, pruebas y soporte según cada proyecto."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Venden e instalan pantallas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Trabajamos pantallas LED, pantallas LCD profesionales y video walls, pantallas interactivas, proyectores y señalización digital, con instalación en CDMX y México."
           }
         },
         {
@@ -488,18 +496,18 @@ export const homeContent: HomePageContent = {
         },
         "overlayTitle": "Aplicaciones Incluidas",
         "tags": [
-          "Interior",
-          "Exterior",
-          "Salas de Juntas",
-          "Escenarios",
-          "Video Walls",
+          "Pantallas LED",
+          "LCD y Video Walls",
+          "Interactivas",
+          "Proyección",
+          "Distribución y Control",
           "Señalización Digital"
         ],
         "icon": "fa-solid fa-tv",
-        "title": "Pantallas LED",
-        "desc": "Pantallas LED, video walls y señalización digital para comunicar, presentar y ambientar tus espacios con imagen nítida y control sencillo.",
-        "linkLabel": "Ver pantallas LED",
-        "href": "/pantallas-led"
+        "title": "Pantallas y Visualización",
+        "desc": "Pantallas LED y LCD, interactivas, proyección, distribución de video y señalización digital para comunicar, presentar y ambientar tus espacios.",
+        "linkLabel": "Ver pantallas y visualización",
+        "href": "/pantallas-y-visualizacion"
       },
       {
         "delay": 150,
@@ -866,7 +874,11 @@ export const homeContent: HomePageContent = {
     "items": [
       {
         "question": "¿Qué tipo de soluciones ofrece DG Audiosound?",
-        "answer": "Diseñamos e integramos soluciones de audio, video e iluminación para residencias, negocios, espacios corporativos e institucionales, y proyectos de eventos o producción. El alcance puede incluir consultoría, selección de equipo, instalación, configuración, pruebas y soporte según cada proyecto."
+        "answer": "Diseñamos e integramos soluciones de audio, video, pantallas e iluminación para residencias, negocios, espacios corporativos e institucionales, y proyectos de eventos o producción. El alcance puede incluir consultoría, selección de equipo, instalación, configuración, pruebas y soporte según cada proyecto."
+      },
+      {
+        "question": "¿Venden e instalan pantallas?",
+        "answer": "Sí. Trabajamos pantallas LED, pantallas LCD profesionales y video walls, pantallas interactivas, proyectores y señalización digital, con instalación en CDMX y México."
       },
       {
         "question": "¿Instalan fuera de Ciudad de México?",

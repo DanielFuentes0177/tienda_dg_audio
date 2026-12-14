@@ -2,6 +2,7 @@ import React from "react";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ServicePageTemplate } from "@/components/templates/ServicePageTemplate";
+import { ScreensTemplate } from "@/components/templates/ScreensTemplate";
 import { HubPageTemplate } from "@/components/templates/HubPageTemplate";
 import { HUBS } from "@/content/hubs";
 import { SERVICES, servicesInGroup } from "@/content/services";
@@ -9,6 +10,8 @@ import { serviceJsonLd, serviceMetadata } from "@/lib/seo/serviceSeo";
 import { withPageTexts } from "@/lib/pageTexts";
 import { pantallasLed } from "@/content/pages/pantallas-led";
 import { iluminacion } from "@/content/pages/iluminacion";
+import { HUB_SCENES, VISUALIZATION_PAGES } from "@/content/pages/visualizacion";
+import { HUB_NAME, HUB_PATH } from "@/content/pages/visualizacion/shared";
 import { SCREENS_LINK, SCREENS_RELATED_PATHS } from "@/content/site";
 
 /** Parámetros estáticos de un grupo (/residencial-premium/[slug], etc.). */
@@ -61,19 +64,37 @@ export function HubPage({ group }: { group: string }) {
   );
 }
 
-/** Soluciones transversales (fuera de los 4 grupos): /pantallas-led e /iluminacion. */
-const STANDALONE = { "pantallas-led": pantallasLed, iluminacion };
-type StandaloneSlug = keyof typeof STANDALONE;
+/** Soluciones transversales (fuera de los 4 grupos): pantallas y visualización, e iluminación. */
+const STANDALONE = { ...VISUALIZATION_PAGES, "pantallas-led": pantallasLed, iluminacion } as Record<string, typeof pantallasLed>;
+type StandaloneSlug = string;
 
 export const standaloneMeta = async (slug: StandaloneSlug): Promise<Metadata> =>
   withPageTexts(STANDALONE[slug].path, serviceMetadata(STANDALONE[slug]));
 
 export function StandalonePage({ slug }: { slug: StandaloneSlug }) {
   const content = STANDALONE[slug];
+  // Las internas de Pantallas enlazan entre sí y con su página principal.
+  const screenPages = [pantallasLed, ...Object.values(VISUALIZATION_PAGES)].filter((c) => c.path !== HUB_PATH);
+  const related = screenPages.some((c) => c.path === content.path)
+    ? {
+        title: "Otras soluciones de visualización",
+        hubHref: HUB_PATH,
+        hubLabel: `Ver ${HUB_NAME}`,
+        items: screenPages
+          .filter((c) => c.path !== content.path)
+          .map((c) => ({ href: c.path, label: c.breadcrumbs[c.breadcrumbs.length - 1].name })),
+      }
+    : undefined;
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd(content)) }} />
-      <ServicePageTemplate content={content} />
+      {content.path === HUB_PATH ? (
+        <ScreensTemplate content={content} scenes={HUB_SCENES} />
+      ) : related ? (
+        <ScreensTemplate content={content} related={related} />
+      ) : (
+        <ServicePageTemplate content={content} />
+      )}
     </>
   );
 }

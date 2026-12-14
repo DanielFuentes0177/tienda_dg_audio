@@ -3,7 +3,8 @@ import { RichText } from "@/components/atoms/RichText";
 import type { ServicePageContent } from "@/types/service.types";
 
 export const DifferentiatorSection = ({ data }: { data: ServicePageContent["differentiator"] }) => {
-  const ticker = data.brands.names; // lista completa (ya incluye la repetición para el bucle infinito)
+  const { brands } = data;
+  const ticker = brands?.names ?? []; // lista completa (ya incluye la repetición para el bucle infinito)
   return (
     <section className="section section-white">
       <div className="container split-dark">
@@ -24,11 +25,13 @@ export const DifferentiatorSection = ({ data }: { data: ServicePageContent["diff
           </ul>
         </div>
       </div>
-      <div id="marcas" className="container" style={{ textAlign: "center", maxWidth: 800, marginTop: "5rem", marginBottom: "2rem" }}>
-        <span className="eyebrow reveal fade-up">{data.brands.eyebrow}</span>
-        <h2><RichText parts={data.brands.title} /></h2>
-        <p className="section-subtitle reveal fade-up">{data.brands.subtitle}</p>
-      </div>
+      {brands && (
+        <div id="marcas" className="container" style={{ textAlign: "center", maxWidth: 800, marginTop: "5rem", marginBottom: "2rem" }}>
+          <span className="eyebrow reveal fade-up">{brands.eyebrow}</span>
+          <h2><RichText parts={brands.title} /></h2>
+          <p className="section-subtitle reveal fade-up">{brands.subtitle}</p>
+        </div>
+      )}
       {ticker.length > 0 && <div className="brands-ticker-wrapper reveal fade-up">
         <div className="brands-ticker">
           {ticker.map((name, i) => (

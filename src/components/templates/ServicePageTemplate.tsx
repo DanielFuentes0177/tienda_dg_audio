@@ -21,7 +21,6 @@ import type { ServicePageContent } from "@/types/service.types";
 export const ServicePageTemplate = ({ content, related }: { content: ServicePageContent; related?: RelatedServicesProps }) => {
   const quote = whatsappUrl(content.hero.ctaMessage);
   const update = whatsappUrl(content.areas.banner?.ctaMessage ?? content.hero.ctaMessage);
-  const process = whatsappUrl(content.process.ctaMessage);
   return (
     <div className="svc">
       {/* Font Awesome (mismo set de íconos del sitio HTML); React 19 la eleva al <head> */}
@@ -37,7 +36,7 @@ export const ServicePageTemplate = ({ content, related }: { content: ServicePage
         {content.extra && <ExtraSection extra={content.extra} />}
         <IncludesSection includes={content.includes} />
         <AreasSection areas={content.areas} updateHref={update} />
-        <ProcessSection process={content.process} ctaHref={process} />
+        {content.process && <ProcessSection process={content.process} ctaHref={whatsappUrl(content.process.ctaMessage)} />}
         <DifferentiatorSection data={content.differentiator} />
         <FaqSection faq={content.faq} />
         {related && <RelatedServices {...related} />}

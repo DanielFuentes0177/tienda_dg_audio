@@ -129,18 +129,18 @@ export const solucionesContent: SolutionsPageContent = {
       "wrapStyle": "margin-bottom: 80px;",
       "textStyle": "",
       "textClass": "reveal fade-right",
-      "title": "Pantallas LED",
+      "title": "Pantallas y Visualización",
       "subtitle": "Comunica en grande, en interior o exterior.",
       "subtitleStyle": "text-align: left; margin-left: 0;",
       "bulletsStyle": "margin-top: 20px; list-style: disc; padding-left: 20px; color: var(--color-text-muted);",
       "bullets": [
-        "Pantallas LED para interior y exterior.",
-        "Video walls y pantallas para escenario.",
-        "Pantallas de gran formato para salas de juntas.",
-        "Control de contenido y audio integrado."
+        "Pantallas LED y LCD profesionales.",
+        "Pantallas interactivas y proyección.",
+        "Distribución y control de video.",
+        "Señalización digital."
       ],
-      "ctaLabel": "Ver pantallas LED",
-      "ctaHref": "/pantallas-led",
+      "ctaLabel": "Ver pantallas y visualización",
+      "ctaHref": "/pantallas-y-visualizacion",
       "ctaStyle": "margin-top: 25px;",
       "imageClass": "reveal fade-left",
       "image": {

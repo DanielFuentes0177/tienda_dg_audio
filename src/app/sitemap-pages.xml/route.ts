@@ -140,6 +140,30 @@ export async function GET() {
     <lastmod>2026-12-07</lastmod>
   </url>
   <url>
+    <loc>https://www.dgaudiosound.com/pantallas-y-visualizacion</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://www.dgaudiosound.com/pantallas-lcd-profesionales</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://www.dgaudiosound.com/pantallas-interactivas</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://www.dgaudiosound.com/sistemas-de-proyeccion</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://www.dgaudiosound.com/distribucion-y-control-av</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://www.dgaudiosound.com/senalizacion-digital</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
     <loc>https://www.dgaudiosound.com/iluminacion</loc>
     <lastmod>2026-12-07</lastmod>
   </url>

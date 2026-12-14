@@ -98,7 +98,7 @@ export const iluminacion: ServicePageContent = {
     ],
     "cards": [
       {
-        "icon": "fa-solid fa-plug",
+        "icon": "fa-solid fa-lightbulb",
         "title": "Energía y cableado",
         "text": "Previstos antes de cerrar muros y plafones."
       },
@@ -108,7 +108,7 @@ export const iluminacion: ServicePageContent = {
         "text": "Luz que no estorbe la imagen."
       },
       {
-        "icon": "fa-solid fa-hand-pointer",
+        "icon": "fa-solid fa-pen-nib",
         "title": "Operación sencilla",
         "text": "Pensada para quien usa el espacio."
       }
@@ -135,7 +135,7 @@ export const iluminacion: ServicePageContent = {
         "text": "Ambiente y pista."
       },
       {
-        "icon": "fa-solid fa-masks-theater",
+        "icon": "fa-solid fa-champagne-glasses",
         "title": "Escenarios y foros",
         "text": "Presentaciones y eventos."
       },
@@ -203,7 +203,7 @@ export const iluminacion: ServicePageContent = {
         "num": "2"
       },
       {
-        "icon": "fa-solid fa-bell",
+        "icon": "fa-solid fa-bullhorn",
         "title": "Te avisamos",
         "text": "Te contactamos cuando la solución esté disponible.",
         "num": "3"

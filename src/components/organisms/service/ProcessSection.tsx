@@ -4,7 +4,7 @@ import { RichText } from "@/components/atoms/RichText";
 import { ProcessStep } from "@/components/molecules/ServiceCards";
 import type { ServicePageContent } from "@/types/service.types";
 
-export const ProcessSection = ({ process, ctaHref }: { process: ServicePageContent["process"]; ctaHref: string }) => (
+export const ProcessSection = ({ process, ctaHref }: { process: NonNullable<ServicePageContent["process"]>; ctaHref: string }) => (
   <section className="section section-light-alt how-we-work" id="proceso">
     <div className="container">
       <div className="section-header reveal fade-up" style={{ textAlign: "center", maxWidth: 800, margin: "0 auto 5rem" }}>

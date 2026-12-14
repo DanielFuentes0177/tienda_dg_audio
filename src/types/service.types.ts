@@ -45,6 +45,15 @@ export interface ServicePageContent {
   floatMessage: string;
   /** Aviso fijo sobre la página cuando la solución aún no está disponible. */
   comingSoon?: string;
+  /** Páginas internas que presenta una página principal (se muestran bajo el hero). */
+  landings?: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    items: { href: string; title: string; desc: string; tags: string[]; image: ServiceImage }[];
+  };
+  /** Tablas de referencia (tamaños, comparaciones). */
+  tables?: { title: string; subtitle: string; head: string[]; rows: string[][]; note: string }[];
   hero: {
     kicker: string;
     title: InlinePart[];
@@ -73,7 +82,7 @@ export interface ServicePageContent {
     items: { image: ServiceImage; label: string }[];
     banner?: { image: ServiceImage; eyebrow: string; title: Inline; text: string; ctaLabel: string; ctaMessage: string };
   };
-  process: {
+  process?: {
     eyebrow: string;
     title: Inline;
     subtitle: Inline;
@@ -85,7 +94,8 @@ export interface ServicePageContent {
   differentiator: {
     dark: { eyebrow: string; title: Inline; paragraphs: Inline[] };
     gold: { eyebrow: string; title: Inline; items: string[] };
-    brands: { eyebrow: string; title: InlinePart[]; subtitle: string; names: string[] };
+    /** Se omite en las páginas sin bloque de marcas. */
+    brands?: { eyebrow: string; title: InlinePart[]; subtitle: string; names: string[] };
   };
   faq: { eyebrow: string; title: Inline; subtitle: Inline; items: { question: string; answer: string }[] };
   contact: {
