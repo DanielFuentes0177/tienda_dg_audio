@@ -1,0 +1,83 @@
+.wrap {
+  position: relative;
+}
+
+.track {
+  display: flex;
+  gap: 2rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  /* espacio para la sombra y el desplazamiento al pasar el cursor, que overflow recortaría */
+  padding: 14px 4px 28px;
+  margin: -14px -4px 0;
+  /* las flechas y el deslizar ya bastan; la barra de scroll restaba limpieza */
+  scrollbar-width: none;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.track:focus-visible {
+  outline: 2px solid var(--color-primary, #d4a437);
+  outline-offset: 2px;
+}
+
+/* 4 tarjetas visibles en escritorio: la quinta queda al deslizar */
+.track > * {
+  flex: 0 0 calc((100% - 6rem) / 4);
+  scroll-snap-align: start;
+}
+
+.controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.arrow {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--color-primary, #d4a437);
+  background: transparent;
+  color: var(--color-primary, #d4a437);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+
+.arrow:hover:not(:disabled),
+.arrow:focus-visible {
+  background: var(--color-primary, #d4a437);
+  color: #0d0d0f;
+}
+
+.arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+@media (max-width: 1024px) {
+  .track > * {
+    flex-basis: calc((100% - 2rem) / 2);
+  }
+}
+
+@media (max-width: 768px) {
+  .track {
+    gap: 1rem;
+  }
+  .track > * {
+    flex-basis: 85%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    scroll-behavior: auto;
+  }
+}
