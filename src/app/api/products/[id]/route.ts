@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import prisma from "@/lib/prisma";
 import { requireAdmin, isAdminSession } from "@/lib/auth-guard";
+import { parseTextFields } from "@/lib/products/input";
 
 export async function GET(
   request: Request,
@@ -38,7 +39,7 @@ export async function PUT(
     // Filtramos solo los campos permitidos para actualizar
     const { name, description, stock, imageUrl, images, isActive } = body;
 
-    const dataToUpdate: any = {};
+    const dataToUpdate: any = parseTextFields(body);
     if (name !== undefined) dataToUpdate.name = name;
     if (description !== undefined) dataToUpdate.description = description;
     if (stock !== undefined) dataToUpdate.stock = parseInt(stock.toString());
@@ -56,6 +57,7 @@ export async function PUT(
 
     return NextResponse.json(updatedProduct);
   } catch (error) {
+    if (error instanceof RangeError) return NextResponse.json({ error: error.message }, { status: 400 });
     console.error("Error updating product:", error);
     return NextResponse.json({ error: "Failed to update product" }, { status: 500 });
   }

@@ -1,0 +1,18 @@
+.box { display: grid; grid-template-columns: auto minmax(120px, 1fr) auto; align-items: center; gap: 1.75rem; margin-bottom: 1.4rem; padding: 1.1rem 1.4rem; border-radius: var(--radius-lg); background: var(--bg-dark); color: var(--text-inverse); }
+.text strong { display: block; font-size: 1.15rem; font-weight: 600; }
+.text span { font-size: 0.88rem; color: var(--text-muted-on-dark); }
+.meter { height: 8px; border-radius: 4px; background: var(--chart-muted-on-dark); overflow: hidden; }
+.meter span { display: block; height: 100%; border-radius: 4px; background: var(--color-accent); transition: width var(--transition-slow); }
+.btn { height: 40px; padding: 0 1.1rem; border: none; border-radius: var(--radius-sm); background: var(--color-accent); color: var(--text-main); font: 600 0.92rem var(--font-body); cursor: pointer; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.secondary { height: 40px; padding: 0 1rem; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: var(--radius-sm); background: none; color: var(--text-inverse); font: 600 0.92rem var(--font-body); cursor: pointer; }
+.secondary:hover:not(:disabled) { background: rgba(255, 255, 255, 0.1); }
+.secondary:disabled { opacity: 0.5; cursor: wait; }
+.secondary:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.btn:hover { background: var(--bg-primary); }
+.btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+@media (max-width: 1080px) { .box { grid-template-columns: minmax(0, 1fr); gap: 0.9rem; } }
+@media (max-width: 600px) {
+  .box { padding: 1.1rem; }
+  .actions button { flex: 1 1 100%; }
+}

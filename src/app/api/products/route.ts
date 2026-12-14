@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import prisma from "@/lib/prisma";
 import { requireAdmin, isAdminSession } from "@/lib/auth-guard";
+import { parseTextFields } from "@/lib/products/input";
 
 export async function GET() {
   try {
@@ -35,6 +36,7 @@ export async function POST(request: Request) {
 
     const newProduct = await prisma.product.create({
       data: {
+        ...parseTextFields(body),
         name,
         description,
         stock: parseInt(stock?.toString() || "0"),
@@ -48,6 +50,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json(newProduct, { status: 201 });
   } catch (error) {
+    if (error instanceof RangeError) return NextResponse.json({ error: error.message }, { status: 400 });
     console.error("Error creating product:", error);
     return NextResponse.json({ error: "Failed to create product" }, { status: 500 });
   }

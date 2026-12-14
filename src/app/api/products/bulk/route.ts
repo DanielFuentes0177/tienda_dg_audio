@@ -2,6 +2,26 @@ import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import prisma from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth-guard";
+import { parseBulkVisibility } from "@/lib/products/input";
+
+/** Muestra u oculta varios productos a la vez. */
+export async function PATCH(req: Request) {
+  const guard = await requireAdmin();
+  if (!guard.ok) return guard.response;
+
+  const input = parseBulkVisibility(await req.json().catch(() => null));
+  if (!input) return NextResponse.json({ error: "Selección inválida" }, { status: 400 });
+
+  try {
+    const { count } = await prisma.product.updateMany({ where: { id: { in: input.ids } }, data: { isActive: input.isActive } });
+    revalidatePath("/tienda");
+    revalidatePath("/tienda/producto/[id]", "page");
+    return NextResponse.json({ success: true, count });
+  } catch (error) {
+    console.error("Error updating products in bulk:", error);
+    return NextResponse.json({ error: "No se pudieron actualizar los productos" }, { status: 500 });
+  }
+}
 
 export async function POST(req: Request) {
   const guard = await requireAdmin();

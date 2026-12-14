@@ -9,18 +9,34 @@ type ImageItem =
   | { type: 'existing', url: string }
   | { type: 'new', file: File, previewUrl: string };
 
+const CLASSIFICATION = [
+  { name: "brand", label: "Marca" },
+  { name: "model", label: "Modelo" },
+  { name: "category", label: "Categoría" },
+  { name: "subcategory", label: "Subcategoría" },
+] as const;
+
 interface ProductFormProps {
   initialData?: Partial<Product>;
-  onSubmit: (data: Partial<Product>) => Promise<void>;
+  /** Valores ya usados en el catálogo, para no duplicar marcas ni categorías con otra ortografía. */
+  suggestions: { category: string[]; subcategory: string[]; brand: string[] };
+  /** Hay otro producto después en la lista: muestra "Guardar y seguir". */
+  canGoNext: boolean;
+  /** Debe lanzar si no se pudo guardar. */
+  onSubmit: (data: Partial<Product>, goNext: boolean) => Promise<void>;
   onCancel: () => void;
 }
 
-export const ProductForm = ({ initialData, onSubmit, onCancel }: ProductFormProps) => {
+export const ProductForm = ({ initialData, suggestions, canGoNext, onSubmit, onCancel }: ProductFormProps) => {
   const [formData, setFormData] = useState<Partial<Product>>({
     name: initialData?.name || "",
     description: initialData?.description || "",
     stock: initialData?.stock || 0,
     isActive: initialData?.isActive !== false,
+    brand: initialData?.brand || "",
+    model: initialData?.model || "",
+    category: initialData?.category || "",
+    subcategory: initialData?.subcategory || "",
   });
   
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -85,6 +101,7 @@ export const ProductForm = ({ initialData, onSubmit, onCancel }: ProductFormProp
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const goNext = ((e.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null)?.value === "next";
     setIsSubmitting(true);
     
     const loadingToast = toast.loading("Guardando producto...");
@@ -111,9 +128,9 @@ export const ProductForm = ({ initialData, onSubmit, onCancel }: ProductFormProp
         ...formData, 
         imageUrl: primaryImageUrl || "",
         images: finalUrls 
-      });
+      }, goNext);
       
-      toast.dismiss(loadingToast);
+      toast.success("Producto guardado", { id: loadingToast });
     } catch (error) {
       console.error("Error al guardar:", error);
       toast.error("Ocurrió un error al guardar el producto", { id: loadingToast });
@@ -216,6 +233,18 @@ export const ProductForm = ({ initialData, onSubmit, onCancel }: ProductFormProp
         </section>
 
         <section className={styles.card}>
+          <h3 className={styles.cardTitle}>Clasificación</h3>
+          {CLASSIFICATION.map((f) => (
+            <div key={f.name} className={styles.field}>
+              <label className={styles.label} htmlFor={`pf-${f.name}`}>{f.label}</label>
+              <input id={`pf-${f.name}`} type="text" name={f.name} maxLength={191} autoComplete="off" list={f.name === "model" ? undefined : `pf-${f.name}-list`} value={(formData[f.name] as string) ?? ""} onChange={handleChange} className={styles.input} />
+              {f.name !== "model" && <datalist id={`pf-${f.name}-list`}>{suggestions[f.name].map((v) => <option key={v} value={v} />)}</datalist>}
+            </div>
+          ))}
+          <span className={styles.hint}>Elige de las sugerencias para no crear duplicados.</span>
+        </section>
+
+        <section className={styles.card}>
           <h3 className={styles.cardTitle}>Inventario</h3>
           <div className={styles.field}>
             <label className={styles.label} htmlFor="pf-stock">Stock</label>
@@ -228,6 +257,7 @@ export const ProductForm = ({ initialData, onSubmit, onCancel }: ProductFormProp
           <button type="submit" className={`${styles.btn} ${styles.btnPrimary}`} disabled={busy}>
             {busy ? "Guardando..." : "Guardar producto"}
           </button>
+          {canGoNext && <button type="submit" value="next" className={styles.btn} disabled={busy}>Guardar y abrir el siguiente</button>}
           <button type="button" className={styles.btn} onClick={onCancel} disabled={busy}>Cancelar</button>
         </div>
       </aside>

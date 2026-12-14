@@ -66,6 +66,12 @@ export const useAdminProducts = () => {
     }
   };
 
+  const setVisibility = async (ids: string[], isActive: boolean) => {
+    await productsService.setVisibility(ids, isActive);
+    const changed = new Set(ids);
+    setProducts((prev) => prev.map((p) => (changed.has(p.id) ? { ...p, isActive } : p)));
+  };
+
   const hardDeleteProduct = async (id: string) => {
     setIsLoading(true);
     try {
@@ -88,6 +94,7 @@ export const useAdminProducts = () => {
     addProduct,
     updateProduct,
     toggleProductStatus,
+    setVisibility,
     hardDeleteProduct,
   };
 };

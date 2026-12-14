@@ -1,0 +1,12 @@
+.dialog { margin: auto; width: min(440px, calc(100vw - 2rem)); padding: 1.5rem; border: none; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); color: var(--text-main); }
+.dialog::backdrop { background: rgba(5, 5, 5, 0.45); }
+.title { margin: 0 0 0.4rem; font-size: 1.2rem; }
+.text { margin: 0; color: var(--text-muted); font-size: 0.95rem; overflow-wrap: anywhere; }
+.actions { display: flex; justify-content: flex-end; gap: 0.6rem; margin-top: 1.4rem; }
+.btn { height: 40px; padding: 0 1rem; border: 1px solid var(--border-soft); border-radius: var(--radius-sm); background: var(--bg-primary); font: 600 0.9rem var(--font-body); color: var(--text-main); cursor: pointer; }
+.btn:hover { background: var(--bg-secondary); }
+.btn:focus-visible { outline: 2px solid var(--color-accent-hover); outline-offset: 2px; }
+.primary { background: var(--color-accent); border-color: var(--color-accent); }
+.primary:hover { background: var(--color-accent-hover); color: var(--text-inverse); }
+.danger { background: var(--color-danger-strong); border-color: var(--color-danger-strong); color: var(--text-inverse); }
+.danger:hover { background: var(--text-main); }

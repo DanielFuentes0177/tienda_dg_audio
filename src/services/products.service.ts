@@ -35,6 +35,15 @@ export const productsService = {
     return response.json();
   },
 
+  async setVisibility(ids: string[], isActive: boolean): Promise<void> {
+    const response = await fetch(`${API_URL}/bulk`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ids, isActive }),
+    });
+    if (!response.ok) throw new Error("No se pudieron actualizar los productos");
+  },
+
   async hardDelete(id: string): Promise<{ success: boolean; product: Product }> {
     const response = await fetch(`${API_URL}/${id}`, {
       method: "DELETE",
